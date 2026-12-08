@@ -1,0 +1,61 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/chi-siamo",
+      "destination": "/azienda",
+      "permanent": true
+    },
+    {
+      "source": "/soluzioni/output-management",
+      "destination": "/soluzioni/documenti-dati-variabili",
+      "permanent": true
+    },
+    {
+      "source": "/soluzioni/ecm-rpa",
+      "destination": "/soluzioni/workflow-output-management",
+      "permanent": true
+    },
+    {
+      "source": "/blog/database-publishing-cataloghi",
+      "destination": "/settori/arredo-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog/output-management-banche-assicurazioni",
+      "destination": "/settori/banche-assicurazioni",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sicurezza-documenti-watermark-dinamici",
+      "destination": "/soluzioni/sicurezza-documenti",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/soluzioni",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/soluzioni",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "https://www.iubenda.com/privacy-policy/33078910",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "https://www.iubenda.com/privacy-policy/33078910/cookie-policy",
+      "permanent": true
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "/contatti",
+      "permanent": true
+    }
+  ]
+}

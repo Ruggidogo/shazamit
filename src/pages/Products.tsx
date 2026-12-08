@@ -5,13 +5,13 @@ import { PageHeader } from '@/components/PageHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { RevealGroup, RevealItem, Reveal } from '@/components/ui/Reveal';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 import { Link } from 'react-router-dom';
 
 export default function Products() {
-  usePageTitle('Prodotti');
   return (
     <>
+      <Seo title="Prodotti" description="I software per i documenti aziendali che Shazam I.T. distribuisce in esclusiva per l'Italia: database publishing, dati variabili, conversione, sicurezza e workflow." />
       <PageHeader
         eyebrow="Prodotti"
         title="Software di cui siamo distributori unici per l’Italia."

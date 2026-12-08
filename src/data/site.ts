@@ -3,6 +3,8 @@
  * Nessun dato inventato: ciò che non c'è sul sito attuale non è qui.
  */
 
+const BASE = import.meta.env.BASE_URL;
+
 export const company = {
   name: 'Shazam I.T.',
   legalName: 'Shazam I. T. Srl a socio unico',
@@ -28,9 +30,9 @@ export const company = {
 };
 
 export const nav = [
+  { label: 'Arredo e design', to: '/settori/arredo-design' },
+  { label: 'Banche e assicurazioni', to: '/settori/banche-assicurazioni' },
   { label: 'Soluzioni', to: '/soluzioni' },
-  { label: 'Prodotti', to: '/prodotti' },
-  { label: 'Servizi', to: '/#servizi' },
   { label: 'Case study', to: '/case-study' },
   { label: 'Azienda', to: '/azienda' },
   { label: 'Contatti', to: '/contatti' },
@@ -336,22 +338,22 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const clients: { name: string; src: string; href?: string }[] = [
-  { name: 'Calligaris', src: '/clienti/calligaris.jpg', href: 'https://www.calligaris.com/' },
-  { name: 'Burgo', src: '/clienti/burgo.jpg', href: 'https://www.burgo.com/it' },
-  { name: 'Luisa Spagnoli', src: '/clienti/luisaspagnoli.jpg', href: 'https://www.luisaspagnoli.it/it_it/' },
-  { name: 'Moroso', src: '/clienti/moroso.png', href: 'https://moroso.it/' },
-  { name: 'Magis', src: '/clienti/magis.jpg', href: 'https://www.magisdesign.com/' },
-  { name: 'Stosa Cucine', src: '/clienti/stosa.png', href: 'https://www.stosacucine.com/' },
-  { name: 'Alberta', src: '/clienti/alberta.png', href: 'https://www.alberta.it/' },
-  { name: 'Pianca', src: '/clienti/pianca.png', href: 'https://www.pianca.com/' },
-  { name: 'Frescura', src: '/clienti/frescura.jpg', href: 'https://www.frescura.it/' },
-  { name: 'Toninelli', src: '/clienti/toninelli.png', href: 'https://www.toninelli.it/' },
-  { name: 'Tarros', src: '/clienti/tarros.png', href: 'https://www.tarros.it/' },
-  { name: 'Tubosider', src: '/clienti/tubosider.jpg', href: 'https://www.tubosider.it/' },
-  { name: 'CS Roma', src: '/clienti/csroma.png', href: 'https://www.csroma.com/' },
-  { name: 'Insiel', src: '/clienti/insiel.png' },
-  { name: 'Ecor NaturaSì', src: '/clienti/ecor.jpg', href: 'https://www.naturasi.it/' },
-  { name: 'Unes', src: '/clienti/unes.png' },
+  { name: 'Calligaris', src: `${BASE}clienti/calligaris.jpg`, href: 'https://www.calligaris.com/' },
+  { name: 'Burgo', src: `${BASE}clienti/burgo.jpg`, href: 'https://www.burgo.com/it' },
+  { name: 'Luisa Spagnoli', src: `${BASE}clienti/luisaspagnoli.jpg`, href: 'https://www.luisaspagnoli.it/it_it/' },
+  { name: 'Moroso', src: `${BASE}clienti/moroso.png`, href: 'https://moroso.it/' },
+  { name: 'Magis', src: `${BASE}clienti/magis.jpg`, href: 'https://www.magisdesign.com/' },
+  { name: 'Stosa Cucine', src: `${BASE}clienti/stosa.png`, href: 'https://www.stosacucine.com/' },
+  { name: 'Alberta', src: `${BASE}clienti/alberta.png`, href: 'https://www.alberta.it/' },
+  { name: 'Pianca', src: `${BASE}clienti/pianca.png`, href: 'https://www.pianca.com/' },
+  { name: 'Frescura', src: `${BASE}clienti/frescura.jpg`, href: 'https://www.frescura.it/' },
+  { name: 'Toninelli', src: `${BASE}clienti/toninelli.png`, href: 'https://www.toninelli.it/' },
+  { name: 'Tarros', src: `${BASE}clienti/tarros.png`, href: 'https://www.tarros.it/' },
+  { name: 'Tubosider', src: `${BASE}clienti/tubosider.jpg`, href: 'https://www.tubosider.it/' },
+  { name: 'CS Roma', src: `${BASE}clienti/csroma.png`, href: 'https://www.csroma.com/' },
+  { name: 'Insiel', src: `${BASE}clienti/insiel.png` },
+  { name: 'Ecor NaturaSì', src: `${BASE}clienti/ecor.jpg`, href: 'https://www.naturasi.it/' },
+  { name: 'Unes', src: `${BASE}clienti/unes.png` },
 ];
 
 /** Fasi di progetto (pagina "Soluzioni chiavi in mano") */

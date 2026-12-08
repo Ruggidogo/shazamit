@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/ui/Reveal';
 import { buttonClass } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 
 const requestTypes = [
   { value: 'demo', label: 'Demo o webinar' },
@@ -25,7 +25,6 @@ type Errors = Partial<Record<Field, string>>;
 const inputCls = 'w-full rounded-sm border bg-surface px-4 py-3 text-body text-fg';
 
 export default function Contact() {
-  usePageTitle('Contatti');
   const [params] = useSearchParams();
   const initialType = requestTypes.some((r) => r.value === params.get('richiesta')) ? params.get('richiesta')! : 'demo';
   const initialProduct = params.get('prodotto') ?? '';
@@ -83,6 +82,7 @@ export default function Contact() {
 
   return (
     <>
+      <Seo title="Contatti" description="Prenotate 30 minuti con Shazam I.T.: analizziamo un vostro catalogo, listino o flusso di stampa e vi mostriamo come automatizzarlo. Forlì, +39 0543 1900811." />
       <PageHeader
         eyebrow="Contatti"
         title="Parliamo dei vostri documenti."

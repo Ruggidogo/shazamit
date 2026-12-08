@@ -10,13 +10,12 @@ import { FinalCta } from '@/components/sections/FinalCta';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 import NotFound from './NotFound';
 
 export default function SolutionDetail() {
   const { slug } = useParams();
   const s = solutionBySlug(slug);
-  usePageTitle(s ? s.short : 'Pagina non trovata');
   if (!s) return <NotFound />;
 
   const idx = solutions.indexOf(s);
@@ -27,6 +26,7 @@ export default function SolutionDetail() {
 
   return (
     <>
+      <Seo title={s.title} description={s.tagline} />
       <DarkPageHeader
         eyebrow={
           <Link to="/soluzioni" className="inline-flex cursor-pointer items-center gap-2 py-3 text-accent-on-ink underline-offset-4 transition-colors hover:text-accent-on-ink-hover hover:underline">

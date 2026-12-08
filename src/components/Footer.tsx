@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { company } from '@/data/site';
 import { solutions } from '@/data/solutions';
+import { sectors } from '@/data/sectors';
 import { Logo } from './ui/Logo';
 import { RevealGroup, RevealItem } from './ui/Reveal';
 
@@ -13,8 +14,12 @@ import { RevealGroup, RevealItem } from './ui/Reveal';
  */
 const groups = [
   {
+    label: 'Settori',
+    links: sectors.map((s) => ({ title: s.nav, to: `/settori/${s.slug}` })),
+  },
+  {
     label: 'Soluzioni',
-    links: solutions.map((s) => ({ title: s.short, to: `/soluzioni/${s.slug}` })),
+    links: [...solutions.map((s) => ({ title: s.short, to: `/soluzioni/${s.slug}` })), { title: 'Tutti i prodotti', to: '/prodotti' }],
   },
   {
     label: 'Azienda',
@@ -34,7 +39,7 @@ export function Footer() {
   return (
     <footer className="relative z-0 border-t bg-surface lg:sticky lg:bottom-0 motion-reduce:static">
       <RevealGroup className="container-site grid grid-cols-1 gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-        <RevealItem className="flex flex-col gap-6 md:col-span-2 lg:col-span-4">
+        <RevealItem className="flex flex-col gap-6 md:col-span-2 lg:col-span-3">
           <Logo />
           <p className="max-w-prose text-fg-muted">
             Dal {company.since} software e servizi per generare, convertire, distribuire e proteggere i documenti aziendali.
@@ -64,7 +69,7 @@ export function Footer() {
           </RevealItem>
         ))}
 
-        <RevealItem className="lg:col-span-4">
+        <RevealItem className="lg:col-span-3">
           <h2 className="eyebrow text-fg">Contatti</h2>
           <ul className="mt-2 flex flex-col">
             <li>

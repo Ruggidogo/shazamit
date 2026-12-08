@@ -4,12 +4,12 @@ import { caseAreas, caseStudies } from '@/data/site';
 import { PageHeader } from '@/components/PageHeader';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 
 export default function CaseStudyList() {
-  usePageTitle('Case study');
   return (
     <>
+      <Seo title="Case study" description="Cataloghi da 1.000 pagine in 30 minuti, listini in più di 20 lingue, documenti protetti dalla contraffazione: i risultati reali delle soluzioni Shazam I.T." />
       <PageHeader
         eyebrow="Case study"
         title="Progetti reali, risultati misurabili."

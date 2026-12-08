@@ -1,9 +1,10 @@
 import { ButtonLink } from '@/components/ui/Button';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 
 export default function NotFound() {
-  usePageTitle('Pagina non trovata');
   return (
+    <>
+    <Seo title="Pagina non trovata" description="La pagina cercata non esiste." noindex />
     <section className="section-y bg-canvas">
       <div className="container-site">
         <p className="eyebrow text-accent">Errore 404</p>
@@ -15,5 +16,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </>
   );
 }

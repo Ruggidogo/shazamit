@@ -4,14 +4,13 @@ import { caseAreas, caseStudies } from '@/data/site';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 import NotFound from './NotFound';
 
 export default function CaseStudyDetail() {
   const { slug } = useParams();
   const index = caseStudies.findIndex((c) => c.slug === slug);
   const c = caseStudies[index];
-  usePageTitle(c ? `${c.title} · Case study` : 'Pagina non trovata');
   if (!c) return <NotFound />;
 
   const area = caseAreas.find((a) => a.id === c.area)!;
@@ -20,6 +19,7 @@ export default function CaseStudyDetail() {
 
   return (
     <>
+      <Seo title={`${c.title} · ${c.client}`} description={c.result} />
       <article>
         <header className="border-b bg-canvas pb-12 pt-16 lg:pb-16 lg:pt-24">
           <Reveal className="container-site">

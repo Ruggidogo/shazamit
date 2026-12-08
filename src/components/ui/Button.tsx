@@ -27,6 +27,23 @@ const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to);
 
 export function ButtonLink({ to, variant = 'primary', children, className }: Props) {
   const cls = cn(base, variants[variant], className);
+  if (to.startsWith('#')) {
+    // Ancora nella stessa pagina: scorrimento diretto, indipendente dal tipo di router.
+    return (
+      <a
+        href={to}
+        className={cls}
+        onClick={(e) => {
+          const el = document.getElementById(to.slice(1));
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }}
+      >
+        {children}
+      </a>
+    );
+  }
   if (isExternal(to)) {
     const newTab = to.startsWith('http');
     return (

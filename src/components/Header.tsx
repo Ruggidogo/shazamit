@@ -49,7 +49,7 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <Link to="/contatti?richiesta=demo" className={buttonClass('primary', 'hidden whitespace-nowrap md:inline-flex lg:hidden xl:inline-flex')}>
-            Richiedi una demo
+            Prenota 30 minuti
           </Link>
           <button
             type="button"
@@ -80,7 +80,7 @@ export function Header() {
             ))}
           </ul>
           <Link to="/contatti?richiesta=demo" className={buttonClass('primary', 'mt-6 w-full md:hidden')}>
-            Richiedi una demo
+            Prenota 30 minuti
           </Link>
         </nav>
       </div>

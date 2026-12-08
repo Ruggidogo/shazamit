@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run check:tokens && tsc --noEmit && vite build",
+    "build": "npm run check:tokens && tsc --noEmit && vite-react-ssg build && node scripts/sitemap.mjs",
     "preview": "vite preview",
     "check:tokens": "node scripts/check-tokens.mjs",
-    "audit": "node scripts/audit.cjs"
+    "audit": "node scripts/audit.cjs",
+    "build:preview": "vite build --mode preview"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.1.0",
@@ -19,7 +20,8 @@
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-router-dom": "^6.28.0",
+    "vite-react-ssg": "^0.8.9"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",

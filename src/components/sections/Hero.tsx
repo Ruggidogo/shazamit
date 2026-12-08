@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion, type Transition } from 'framer-motion';
 import { Linkedin, MapPin, Youtube } from 'lucide-react';
-import { company, products } from '@/data/site';
+import { clients, company } from '@/data/site';
 import { AMBIENT } from '@/lib/motion';
 import { ButtonLink } from '../ui/Button';
 import { RevealGroup, RevealItem } from '../ui/Reveal';
@@ -17,28 +17,29 @@ export function Hero() {
       <AnimatedGridPattern />
       <RevealGroup className="container-site relative pb-12 pt-16 lg:pt-24">
         <RevealItem>
-          <p className="eyebrow text-accent-on-ink">Dal {company.since} · Distributori esclusivi per l’Italia</p>
+          <p className="eyebrow text-accent-on-ink">Dal {company.since} · Software installato nei vostri server</p>
         </RevealItem>
         <RevealItem>
           <h1 id="hero-title" className="mt-6 text-display text-on-ink">
-            L’intelligenza
+            Documenti automatici.
             <br />
-            nei documenti.
+            Dati in casa.
           </h1>
         </RevealItem>
 
         <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-8">
           <RevealItem className="md:col-span-2 lg:col-span-5">
             <p className="max-w-prose text-lead text-on-ink-subtle">
-              Generiamo, convertiamo, distribuiamo e proteggiamo i documenti delle aziende: dal catalogo prodotti al
-              documento di trasporto, dalle etichette all’estratto conto.
+              Cataloghi e listini per l’arredo e il manifatturiero, comunicazioni ai clienti per banche e
+              assicurazioni: li generiamo in automatico dai vostri dati, con software installato nella vostra
+              infrastruttura. Un solo interlocutore, in italiano, dalla vendita all’assistenza.
             </p>
             <div className="mt-8 flex flex-col gap-4 md:flex-row">
               <ButtonLink to="/contatti?richiesta=demo" variant="onInk">
-                Richiedi una demo
+                Prenota 30 minuti
               </ButtonLink>
-              <ButtonLink to="/soluzioni" variant="onInkSecondary">
-                Scopri le soluzioni
+              <ButtonLink to="/case-study" variant="onInkSecondary">
+                Guarda i risultati
               </ButtonLink>
             </div>
           </RevealItem>
@@ -50,8 +51,8 @@ export function Hero() {
           <RevealItem className="lg:col-span-4">
             <dl className="grid grid-cols-1 border-t border-border-on-ink">
               <Stat value="30+" label="anni nel software per i documenti aziendali" />
-              <Stat value={String(products.length)} label="soluzioni software distribuite in esclusiva per l’Italia" />
-              <Stat value="24/7" label="hotline di assistenza disponibile su contratto" />
+              <Stat value={String(clients.length)} label="marchi italiani che ci autorizzano a citarli" />
+              <Stat value="1" label="interlocutore per vendita, installazione e assistenza" />
             </dl>
           </RevealItem>
         </div>

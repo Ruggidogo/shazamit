@@ -4,7 +4,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { Clients } from '@/components/sections/Clients';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { usePageTitle } from '@/lib/usePageTitle';
+import { Seo } from '@/lib/seo';
 
 const roles = [
   {
@@ -18,9 +18,9 @@ const roles = [
 ];
 
 export default function Company() {
-  usePageTitle('Azienda');
   return (
     <>
+      <Seo title="Azienda" description="Shazam I.T. di Forlì porta in Italia dal 1993 software per i documenti aziendali: vende, installa e assiste direttamente i clienti, in italiano." />
       <PageHeader
         eyebrow="Azienda"
         title={`Dal ${company.since}, un punto di riferimento per i documenti aziendali.`}
