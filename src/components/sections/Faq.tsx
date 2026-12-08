@@ -60,7 +60,7 @@ export function Faq() {
       </Head>
       <div className="container-site">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <SectionHeading id="domande-title" index="08" eyebrow="Domande frequenti" title="Quello che ci chiedono alla prima telefonata." className="lg:col-span-8" />
+          <SectionHeading id="domande-title" index="07" eyebrow="Domande frequenti" title="Quello che ci chiedono alla prima telefonata." className="lg:col-span-8" />
           <div className="lg:col-span-4 lg:pb-2">
             <TextLink to="/contatti?richiesta=demo">La vostra domanda non c’è? Scriveteci</TextLink>
           </div>

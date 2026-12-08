@@ -2,6 +2,7 @@ import { company } from '@/data/site';
 import { ButtonLink } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { AnimatedGridPattern } from '../ui/AnimatedGridPattern';
+import { Magnetic } from '../ui/magnetic';
 
 /** CTA finale (§2.8) su superficie ink con griglia animata (§10.2). */
 export function FinalCta() {
@@ -19,9 +20,11 @@ export function FinalCta() {
           </p>
         </div>
         <div className="flex flex-col gap-4 lg:col-span-4 lg:col-start-9">
-          <ButtonLink to="/contatti?richiesta=demo" variant="onInk" className="w-full">
-            Richiedi una demo
-          </ButtonLink>
+          <Magnetic range={160} className="flex w-full">
+            <ButtonLink to="/contatti?richiesta=demo" variant="onInk" className="w-full">
+              Richiedi una demo
+            </ButtonLink>
+          </Magnetic>
           <ButtonLink to={company.phoneHref} variant="onInkSecondary" className="w-full">
             Chiama {company.phone}
           </ButtonLink>

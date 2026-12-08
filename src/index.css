@@ -34,6 +34,8 @@
 }
 
 @layer utilities {
+  /* Etichette verticali delle schede soluzioni chiuse */
+  .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
   /* Marquee loghi: due copie della riga, traslazione di metà traccia. Pausa su hover, focus o pulsante. */
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .marquee-track { animation: marquee 48s linear infinite; }

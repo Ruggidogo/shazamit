@@ -15,7 +15,7 @@ export function Sectors() {
       <div className="container-site">
         <SectionHeading
           id="settori-title"
-          index="02"
+          index="01"
           eyebrow="I nostri settori"
           title="Due mondi, lo stesso principio: il documento nasce dai dati."
           intro="Trent’anni di progetti ci hanno portato dove il nostro lavoro fa più differenza: i cataloghi di chi produce e le comunicazioni di chi gestisce denaro."

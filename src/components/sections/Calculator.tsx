@@ -31,7 +31,7 @@ export function Calculator() {
   return (
     <section aria-labelledby={`${id}-t`} className="bg-canvas">
       <div className="container-site section-y">
-        <ChapterMark n="04" label="Fate due conti" className="mb-10" />
+        <ChapterMark n="03" label="Fate due conti" className="mb-10" />
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 id={`${id}-t`} className="text-h2 text-fg">

@@ -1,9 +1,10 @@
 import { projectSteps } from '@/data/site';
 import { SectionHeading } from '../ui/SectionHeading';
-import { Reveal, RevealGroup, RevealItem } from '../ui/Reveal';
+import { Reveal } from '../ui/Reveal';
+import { ScrollTimeline } from '../ui/scroll-timeline';
 import { TextLink } from '../ui/TextLink';
 
-/** Metodo / Servizi (§2.6): timeline numerata, niente icone. */
+/** Metodo / Servizi: linea del tempo che si traccia scorrendo (21st.dev scroll-timeline). */
 export function Services() {
   return (
     <section id="servizi" aria-labelledby="servizi-title" className="section-y bg-surface">
@@ -12,7 +13,7 @@ export function Services() {
           <div className="lg:sticky lg:top-32">
             <SectionHeading
               id="servizi-title"
-              index="07"
+              index="06"
               eyebrow="Servizi"
               title="Siamo anzitutto consulenti."
               intro="Partiamo dall’analisi delle vostre esigenze e solo dopo un attento studio di fattibilità proponiamo il software. Ogni soluzione acquista valore solo se accompagnata da un supporto eccellente."
@@ -26,19 +27,9 @@ export function Services() {
           </div>
         </div>
 
-        <RevealGroup as="ol" className="border-t lg:col-span-6 lg:col-start-7">
-          {projectSteps.map((step, i) => (
-            <RevealItem as="li" key={step.title} className="grid grid-cols-1 gap-2 border-b py-6 md:grid-cols-12 md:gap-6">
-              <span className="font-display text-h4 text-accent md:col-span-2" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div className="md:col-span-10">
-                <h3 className="text-h4 text-fg">{step.title}</h3>
-                <p className="mt-2 text-fg-muted">{step.text}</p>
-              </div>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <ScrollTimeline steps={projectSteps} />
+        </div>
       </div>
     </section>
   );

@@ -114,6 +114,8 @@ export default {
     data: { active: 'state="active"', open: 'state="open"', closed: 'state="closed"' },
     extend: {
       minHeight: { 11: '44px', 'screen-60': '60vh' },
+      // Schede soluzioni che si allargano: altezza fissa del gruppo
+      height: { 'screen-80': '80vh', solutions: '560px' },
       // Riquadro prima/dopo: verticale su telefono, orizzontale da tablet in su
       aspectRatio: { 'doc-sm': '3 / 4', doc: '3 / 2' },
       // Apertura/chiusura dell'accordion FAQ (shadcn/ui via 21st.dev)

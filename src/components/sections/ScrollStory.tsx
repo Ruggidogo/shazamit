@@ -48,7 +48,7 @@ export function ScrollStory() {
       <div ref={ref} className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <ChapterMark n="03" label="Un caso reale" onInk className="mb-10" />
+            <ChapterMark n="02" label="Un caso reale" onInk className="mb-10" />
             <p className="eyebrow text-accent-on-ink">ASWO, ricambi in tutta Europa</p>
             <h2 id="storia-title" className="mt-4 text-h1 text-on-ink">
               1.000 pagine in 30 minuti.
