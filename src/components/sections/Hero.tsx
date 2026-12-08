@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 import { Check } from 'lucide-react';
 import { company } from '@/data/site';
 import { cn } from '@/lib/cn';

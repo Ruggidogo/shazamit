@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ButtonLink } from '../ui/Button';
 import { EASE } from '@/lib/motion';
 import { ChapterMark } from '../ui/ChapterMark';

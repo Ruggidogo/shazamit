@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pause, Play } from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 import { clients } from '@/data/site';
 import { cn } from '@/lib/cn';
 

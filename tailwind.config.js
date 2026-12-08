@@ -86,6 +86,8 @@ export default {
     fontFamily: {
       display: ['"Newsreader Variable"', '"Newsreader"', 'Georgia', 'serif'],
       sans: ['"Public Sans"', 'Arial', 'sans-serif'],
+      // Solo per mostrare dati grezzi (tracciati, CSV) nei confronti prima/dopo
+      mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
     },
     fontWeight: { regular: '400', medium: '500', semibold: '600', bold: '700' },
     letterSpacing: { normal: '0em', eyebrow: '0.08em', widest: '0.16em' },
@@ -109,8 +111,18 @@ export default {
     transitionDuration: { DEFAULT: '200ms', 200: '200ms' },
     transitionTimingFunction: { DEFAULT: 'ease-out', out: 'ease-out' },
     // Stato attivo delle tab Radix senza varianti arbitrarie
-    data: { active: 'state="active"' },
-    extend: { minHeight: { 11: '44px', 'screen-60': '60vh' } },
+    data: { active: 'state="active"', open: 'state="open"', closed: 'state="closed"' },
+    extend: {
+      minHeight: { 11: '44px', 'screen-60': '60vh' },
+      // Riquadro prima/dopo: verticale su telefono, orizzontale da tablet in su
+      aspectRatio: { 'doc-sm': '3 / 4', doc: '3 / 2' },
+      // Apertura/chiusura dell'accordion FAQ (shadcn/ui via 21st.dev)
+      keyframes: {
+        'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
+        'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
+      },
+      animation: { 'accordion-down': 'accordion-down 0.2s ease-out', 'accordion-up': 'accordion-up 0.2s ease-out' },
+    },
   },
   plugins: [],
 };

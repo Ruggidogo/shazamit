@@ -8,6 +8,7 @@ import { Calculator } from '@/components/sections/Calculator';
 import { Solutions } from '@/components/sections/Solutions';
 import { CaseStudies } from '@/components/sections/CaseStudies';
 import { Services } from '@/components/sections/Services';
+import { Faq } from '@/components/sections/Faq';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Seo } from '@/lib/seo';
 
@@ -25,6 +26,7 @@ export default function Home() {
       <Solutions />
       <CaseStudies />
       <Services />
+      <Faq />
       <FinalCta />
     </>
   );

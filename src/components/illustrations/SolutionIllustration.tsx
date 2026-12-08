@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { motion, useInView, useReducedMotion, type Transition } from 'framer-motion';
+import { motion, useInView, useReducedMotion, type Transition } from 'motion/react';
 import type { SolutionSlug } from '@/data/solutions';
 import { AMBIENT } from '@/lib/motion';
 

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { AMBIENT } from '@/lib/motion';
 import { RevealGroup, RevealItem } from './ui/Reveal';
 

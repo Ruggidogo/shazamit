@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 
 /**
  * Manifesto che "si stampa" mentre si scorre: ogni parola passa da grigio carta a inchiostro.

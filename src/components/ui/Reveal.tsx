@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'motion/react';
 import type { ReactNode } from 'react';
 import { DURATION, EASE, OFFSET_Y, STAGGER } from '@/lib/motion';
 

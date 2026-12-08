@@ -9,6 +9,7 @@ import { SectorIllustration } from '@/components/illustrations/SectorIllustratio
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
+import { DataToDocument } from '@/components/sections/DataToDocument';
 import { company } from '@/data/site';
 import { Seo } from '@/lib/seo';
 import NotFound from './NotFound';
@@ -74,8 +75,11 @@ export default function SectorPage() {
         </div>
       </section>
 
+      {/* Prima e dopo (21st.dev image-compare) */}
+      <DataToDocument slug={s.slug} />
+
       {/* Promessa */}
-      <section aria-labelledby="promessa-title" className="section-y border-t bg-surface">
+      <section aria-labelledby="promessa-title" className="section-y bg-canvas">
         <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
             <h2 id="promessa-title" className="text-h1 text-fg">
