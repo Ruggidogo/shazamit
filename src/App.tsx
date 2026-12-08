@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useOutlet, type RouteObject } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import type { RouteRecord } from 'vite-react-ssg';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -118,6 +119,8 @@ function Layout() {
         <PageTransition />
       </main>
       <Footer />
+      {/* Statistiche Vercel: senza cookie, nessun banner di consenso necessario */}
+      <Analytics />
     </>
   );
 }

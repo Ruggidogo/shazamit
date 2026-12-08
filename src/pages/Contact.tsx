@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { company, products } from '@/data/site';
@@ -29,12 +29,20 @@ export default function Contact() {
   const initialType = requestTypes.some((r) => r.value === params.get('richiesta')) ? params.get('richiesta')! : 'demo';
   const initialProduct = params.get('prodotto') ?? '';
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [mailto, setMailto] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
+  // Momento in cui il modulo è comparso: chi invia in meno di 3 secondi è quasi sempre un bot
+  const started = useRef(0);
+  useEffect(() => {
+    started.current = Date.now();
+  }, []);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<Field, string>;
+    if (status === 'sending') return;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form)) as Record<Field | 'sito_web', string>;
     const next: Errors = {};
     if (!data.nome?.trim()) next.nome = 'Inserisci nome e cognome.';
     if (!data.azienda?.trim()) next.azienda = 'Inserisci il nome dell’azienda.';
@@ -45,7 +53,7 @@ export default function Contact() {
     const first = Object.keys(next)[0];
     if (first) {
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-      setSent(false);
+      setStatus('idle');
       return;
     }
     const type = requestTypes.find((r) => r.value === data.richiesta)?.label ?? data.richiesta;
@@ -61,8 +69,21 @@ export default function Contact() {
       '',
       data.messaggio,
     ].filter((l) => l !== '').join('\n');
-    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    // Riserva: se l'invio diretto non riesce, il visitatore può mandare la stessa email dal suo programma di posta
+    setMailto(`mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/contatti', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, richiesta: type, t: started.current }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus('sent');
+      form.reset();
+    } catch {
+      setStatus('error');
+    }
   };
 
   const fieldProps = (name: Field) => ({
@@ -118,6 +139,11 @@ export default function Contact() {
             <h2 className="text-h3 text-fg">Scriveteci</h2>
             <p className="mt-2 text-fg-muted">I campi contrassegnati con * sono obbligatori.</p>
             <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {/* Campo trappola per i bot: invisibile e saltato dalla tastiera */}
+              <div aria-hidden="true" className="sr-only">
+                <label htmlFor="sito_web">Lasciare vuoto</label>
+                <input id="sito_web" name="sito_web" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div>
                 <label htmlFor="nome" className="mb-2 block font-medium text-fg">Nome e cognome *</label>
                 <input type="text" autoComplete="name" {...fieldProps('nome')} />
@@ -161,17 +187,26 @@ export default function Contact() {
               </div>
               <div className="flex flex-col gap-4 md:col-span-2">
                 <p className="text-caption text-fg-muted">
-                  Inviando la richiesta si aprirà il vostro programma di posta con il messaggio già compilato. I dati sono trattati secondo la{' '}
+                  La richiesta arriva direttamente al nostro ufficio commerciale. I dati sono trattati secondo la{' '}
                   <a href={company.privacy} target="_blank" rel="noopener noreferrer" className="cursor-pointer text-accent underline underline-offset-4 hover:text-accent-hover">
                     privacy policy
                   </a>
                   .
                 </p>
-                <button type="submit" className={buttonClass('primary', 'w-full md:w-auto md:self-start')}>
-                  Invia la richiesta
+                <button type="submit" disabled={status === 'sending'} className={buttonClass('primary', 'w-full disabled:cursor-wait disabled:opacity-60 md:w-auto md:self-start')}>
+                  {status === 'sending' ? 'Invio in corso…' : 'Invia la richiesta'}
                 </button>
                 <p role="status" aria-live="polite" className="text-fg">
-                  {sent && 'Abbiamo preparato il messaggio nel vostro programma di posta: verificatelo e inviatelo. Vi risponderemo al più presto.'}
+                  {status === 'sent' && 'Grazie, la richiesta è arrivata. Vi risponderemo al più presto.'}
+                  {status === 'error' && (
+                    <>
+                      L’invio non è riuscito.{' '}
+                      <a href={mailto} className="cursor-pointer text-accent underline underline-offset-4 hover:text-accent-hover">
+                        Inviate la stessa richiesta dal vostro programma di posta
+                      </a>{' '}
+                      oppure chiamateci al {company.phone}.
+                    </>
+                  )}
                 </p>
               </div>
             </form>
