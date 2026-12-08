@@ -45,7 +45,7 @@ export default function SectorPage() {
           <h2 id="documenti-title" className="eyebrow text-fg-muted">
             Documenti che automatizziamo
           </h2>
-          <RevealGroup as="ul" className="mt-6 grid grid-cols-1 border-l border-t md:grid-cols-5">
+          <RevealGroup as="ul" className="mt-6 grid grid-cols-1 overflow-hidden rounded-xl border-l border-t md:grid-cols-5">
             {s.documents.map((d) => (
               <RevealItem as="li" key={d} className="border-b border-r px-4 py-6 font-display text-h4 text-fg">
                 {d}
@@ -120,7 +120,7 @@ export default function SectorPage() {
             <p className="text-caption text-fg-muted">{company.name} vende, installa e assiste direttamente: nessun intermediario.</p>
           </Reveal>
           {refs.length > 0 ? (
-            <RevealGroup as="ul" className="mt-8 grid grid-cols-2 border-l border-t md:grid-cols-3 lg:grid-cols-6">
+            <RevealGroup as="ul" className="mt-8 grid grid-cols-2 overflow-hidden rounded-xl border-l border-t md:grid-cols-3 lg:grid-cols-6">
               {refs.map((c) => (
                 <RevealItem as="li" key={c.name} className="flex items-center justify-center border-b border-r bg-surface p-6">
                   <img src={c.src} alt={c.name} loading="lazy" className="h-12 w-auto max-w-full object-contain" />
@@ -139,7 +139,7 @@ export default function SectorPage() {
                 <RevealItem as="li" key={c.slug}>
                   <Link
                     to={`/case-study/${c.slug}`}
-                    className="group flex h-full cursor-pointer flex-col justify-between gap-8 rounded-md border bg-surface p-6 transition-colors hover:border-border-strong"
+                    className="group flex h-full cursor-pointer flex-col justify-between gap-8 glow-card rounded-xl border bg-surface p-6 hover:border-border-strong"
                   >
                     <div>
                       <p className="eyebrow text-accent">{c.client === 'Caso SecureDocs' ? c.sector : c.client}</p>

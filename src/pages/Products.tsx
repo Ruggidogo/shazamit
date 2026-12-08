@@ -18,10 +18,10 @@ export default function Products() {
         intro="Soluzioni modulari e configurabili, disponibili con demo online o in sede, Try-and-Buy di 30 giorni, chiavi in mano o a noleggio operativo."
       >
         <nav aria-label="Aree di prodotto" className="mt-6">
-          <ul className="flex flex-col md:flex-row md:flex-wrap md:gap-x-6">
+          <ul className="flex flex-wrap gap-2">
             {areas.map((a) => (
               <li key={a.id}>
-                <Link to={`#${a.id}`} className="inline-flex cursor-pointer py-3 font-medium text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline">
+                <Link to={`#${a.id}`} className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border-on-ink px-4 font-medium text-on-ink transition-colors hover:border-accent-on-ink hover:text-accent-on-ink">
                   {a.short}
                 </Link>
               </li>

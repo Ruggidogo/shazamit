@@ -72,7 +72,7 @@ export function Calculator() {
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <div className="border border-ink bg-surface lg:sticky lg:top-28" aria-live="polite">
+          <div className="overflow-hidden rounded-xl border border-ink bg-surface lg:sticky lg:top-28" aria-live="polite">
             <div className="border-b border-ink p-6 md:p-8">
               <p className="eyebrow text-fg-muted">Ogni anno, in aggiornamenti manuali</p>
               <p className="mt-4 font-display text-display tabular-nums text-fg">

@@ -17,7 +17,9 @@ export function Seo({ title, description, noindex }: SeoProps) {
   const { pathname } = useLocation();
   const path = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
   const url = `${SITE_URL}${path}`;
-  const fullTitle = title ? `${title} | ${company.name}` : `${company.name} | Automazione documentale on-premise dal 1993`;
+  // Titoli lunghi: si toglie il nome dell'azienda in coda per restare sotto ~65 caratteri (Google li tronca)
+  const withBrand = title ? `${title} | ${company.name}` : `${company.name} | Automazione documentale on-premise dal 1993`;
+  const fullTitle = title && withBrand.length > 65 ? title : withBrand;
   return (
     <Head>
       <title>{fullTitle}</title>
@@ -31,6 +33,9 @@ export function Seo({ title, description, noindex }: SeoProps) {
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={`${SITE_URL}/brand/og-image.png`} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Shazam I.T.: il dato cambia, il documento si aggiorna da solo." />
       <meta name="twitter:card" content="summary_large_image" />
     </Head>
   );

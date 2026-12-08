@@ -107,7 +107,7 @@ function Catalogo({ onChange }: { onChange: () => void }) {
             value={name}
             maxLength={28}
             onChange={(e) => set(setName)(e.target.value)}
-            className="h-12 w-full border border-border-strong bg-surface px-4 text-body text-fg"
+            className="h-12 w-full rounded-md border border-border-strong bg-surface px-4 text-body text-fg"
           />
         </Field>
         <Field label="Prezzo di listino (€)" htmlFor={`${ids}-p`}>
@@ -119,7 +119,7 @@ function Catalogo({ onChange }: { onChange: () => void }) {
             step={10}
             value={price}
             onChange={(e) => set(setPrice)(Number(e.target.value))}
-            className="h-12 w-full border border-border-strong bg-surface px-4 text-body text-fg"
+            className="h-12 w-full rounded-md border border-border-strong bg-surface px-4 text-body text-fg"
           />
         </Field>
         <fieldset>
@@ -246,17 +246,17 @@ function Estratto({ onChange }: { onChange: () => void }) {
       <form className="flex flex-col gap-6 border-b border-ink p-6 lg:col-span-5 lg:border-b-0 lg:border-r md:p-8" onSubmit={(e) => e.preventDefault()}>
         <p className="eyebrow text-fg-muted">I vostri dati · dal sistema centrale</p>
         <Field label="Intestatario" htmlFor={`${ids}-c`}>
-          <input id={`${ids}-c`} value={client} maxLength={30} onChange={(e) => set(setClient)(e.target.value)} className="h-12 w-full border border-border-strong bg-surface px-4 text-body text-fg" />
+          <input id={`${ids}-c`} value={client} maxLength={30} onChange={(e) => set(setClient)(e.target.value)} className="h-12 w-full rounded-md border border-border-strong bg-surface px-4 text-body text-fg" />
         </Field>
         <Field label="Saldo iniziale (€)" htmlFor={`${ids}-o`}>
-          <input id={`${ids}-o`} type="number" inputMode="decimal" step={100} value={opening} onChange={(e) => set(setOpening)(Number(e.target.value))} className="h-12 w-full border border-border-strong bg-surface px-4 text-body text-fg" />
+          <input id={`${ids}-o`} type="number" inputMode="decimal" step={100} value={opening} onChange={(e) => set(setOpening)(Number(e.target.value))} className="h-12 w-full rounded-md border border-border-strong bg-surface px-4 text-body text-fg" />
         </Field>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field label="Ultimo movimento" htmlFor={`${ids}-d`}>
-            <input id={`${ids}-d`} value={desc} maxLength={26} onChange={(e) => set(setDesc)(e.target.value)} className="h-12 w-full border border-border-strong bg-surface px-4 text-body text-fg" />
+            <input id={`${ids}-d`} value={desc} maxLength={26} onChange={(e) => set(setDesc)(e.target.value)} className="h-12 w-full rounded-md border border-border-strong bg-surface px-4 text-body text-fg" />
           </Field>
           <Field label="Importo (€)" htmlFor={`${ids}-a`}>
-            <input id={`${ids}-a`} type="number" inputMode="decimal" step={10} value={amount} onChange={(e) => set(setAmount)(Number(e.target.value))} className="h-12 w-full border border-border-strong bg-surface px-4 text-body text-fg" />
+            <input id={`${ids}-a`} type="number" inputMode="decimal" step={10} value={amount} onChange={(e) => set(setAmount)(Number(e.target.value))} className="h-12 w-full rounded-md border border-border-strong bg-surface px-4 text-body text-fg" />
           </Field>
         </div>
         <fieldset>

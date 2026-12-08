@@ -92,3 +92,18 @@
     .circuit-path { animation: none; stroke-dasharray: none; }
   }
 }
+
+/* Schede interattive in tutte le pagine: si sollevano e un alone segue il mouse (variabili --mx/--my da GlowTracker) */
+@layer utilities {
+  .glow-card { position: relative; isolation: isolate; overflow: hidden; transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 200ms ease-out; }
+  .glow-card::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 200ms ease-out;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), theme('colors.accent.DEFAULT / 18%'), transparent 60%);
+  }
+  .glow-card.on-ink::after, .on-ink .glow-card::after { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), theme('colors.accent-on-ink.DEFAULT / 30%'), transparent 60%); }
+  @media (hover: hover) {
+    .glow-card:hover { transform: translateY(-4px); border-color: theme('colors.accent.DEFAULT'); }
+    .glow-card:hover::after { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .glow-card, .glow-card:hover { transform: none; } }
+}

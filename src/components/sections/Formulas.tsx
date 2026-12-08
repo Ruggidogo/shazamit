@@ -28,7 +28,7 @@ export function Formulas() {
               <RevealItem
                 as="article"
                 key={f.id}
-                className={cn('flex flex-col rounded-md border p-6 lg:p-8', dark ? 'on-ink border-ink bg-ink' : 'bg-surface')}
+                className={cn('glow-card flex flex-col rounded-xl border p-6 lg:p-8', dark ? 'on-ink border-ink bg-ink' : 'bg-surface')}
               >
                 <p className={cn('eyebrow', dark ? 'text-accent-on-ink' : 'text-accent')}>{f.claim}</p>
                 <h3 id={`formula-${f.id}`} className={cn('mt-4 text-h3', dark ? 'text-on-ink' : 'text-fg')}>

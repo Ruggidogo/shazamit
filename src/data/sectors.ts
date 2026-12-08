@@ -38,7 +38,7 @@ export const sectors: Sector[] = [
       'Finiture, varianti, prezzi per paese e per rivenditore, nuove lingue a ogni mercato. Con Leaflet il catalogo e il listino si rigenerano dai dati del vostro ERP o PIM, con l’impaginazione che il vostro marchio richiede. Il software gira nei vostri server.',
     seoTitle: 'Cataloghi e listini automatici per l’arredo',
     seoDescription:
-      'Cataloghi, listini prezzi e schede prodotto per aziende dell’arredo e del design generati in automatico da ERP o PIM, in tutte le lingue. Software on-premise, assistenza in italiano.',
+      'Cataloghi, listini e schede prodotto per l’arredo generati in automatico da ERP o PIM, in tutte le lingue. Software on-premise, assistenza in italiano.',
     documents: ['Catalogo generale', 'Listino prezzi Italia', 'Price list export', 'Listino netto rivenditori', 'Schede tecniche e finiture'],
     pains: [
       {
@@ -87,7 +87,7 @@ export const sectors: Sector[] = [
       'Estratti conto, rendiconti, polizze, lettere e comunicazioni periodiche generati dai vostri sistemi, anche quelli più vecchi, e distribuiti su carta, PDF ed email. Il software è installato nella vostra infrastruttura e un solo interlocutore italiano vi segue dalla vendita all’assistenza.',
     seoTitle: 'Comunicazioni ai clienti on-premise per banche e assicurazioni',
     seoDescription:
-      'Estratti conto, rendiconti, polizze e comunicazioni periodiche generati e convertiti on-premise, anche da flussi AFP e sistemi legacy. Per banche, assicurazioni e società di gestione.',
+      'Estratti conto, rendiconti, polizze e comunicazioni generati on-premise, anche da flussi AFP e sistemi legacy. Per banche, assicurazioni e società di gestione.',
     documents: ['Estratto conto', 'Rendiconto periodico', 'Polizza e quietanza', 'Comunicazione di trasparenza', 'Lettera al cliente'],
     pains: [
       {

@@ -142,7 +142,7 @@ export default function SolutionDetail() {
           <RevealGroup as="ul" className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
             {prods.map((p) => (
               <RevealItem as="li" key={p.name}>
-                <article className="flex h-full flex-col justify-between gap-6 rounded-md border bg-surface p-6 transition-colors hover:border-border-strong lg:p-8">
+                <article className="flex h-full flex-col justify-between gap-6 glow-card rounded-xl border bg-surface p-6 hover:border-border-strong lg:p-8">
                   <div>
                     <h3 className="text-h3 text-fg">{p.name}</h3>
                     <p className="mt-4 text-fg-muted">{p.description}</p>
@@ -173,7 +173,7 @@ export default function SolutionDetail() {
             <RevealGroup as="ul" className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {cases.map((c) => (
                 <RevealItem as="li" key={c.slug}>
-                  <Link to={`/case-study/${c.slug}`} className="group flex h-full cursor-pointer flex-col justify-between gap-8 rounded-md border bg-surface p-6 transition-colors hover:border-border-strong">
+                  <Link to={`/case-study/${c.slug}`} className="group flex h-full cursor-pointer flex-col justify-between gap-8 glow-card rounded-xl border bg-surface p-6 hover:border-border-strong">
                     <div>
                       <p className="eyebrow text-accent">{c.client === 'Caso SecureDocs' ? c.sector : c.client}</p>
                       <h3 className="mt-4 text-h4 text-fg">{c.title}</h3>

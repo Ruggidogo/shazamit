@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
-import { Outlet, useLocation, type RouteObject } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { useLocation, useOutlet, type RouteObject } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { RouteRecord } from 'vite-react-ssg';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -36,6 +37,70 @@ function ScrollManager() {
   return null;
 }
 
+/** Alone delle schede .glow-card: un solo ascoltatore per tutta la pagina aggiorna --mx/--my. */
+function GlowTracker() {
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    const move = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.('.glow-card') as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
+    document.addEventListener('pointermove', move, { passive: true });
+    return () => document.removeEventListener('pointermove', move);
+  }, []);
+  return null;
+}
+
+/**
+ * Cambio pagina animato: una tenda blu notte con filo rosso sale e scopre la nuova pagina,
+ * che entra dal basso. Al primo caricamento (e nell'HTML statico per Google) nessuna animazione:
+ * il contenuto è subito visibile. Con movimento ridotto solo una dissolvenza breve.
+ */
+function PageTransition() {
+  const { pathname } = useLocation();
+  const outlet = useOutlet();
+  const reduce = useReducedMotion();
+  const first = useRef(true);
+  useEffect(() => {
+    first.current = false;
+  }, []);
+  const animate = !first.current;
+
+  return (
+    <>
+      <AnimatePresence initial={false}>
+        {animate && !reduce && (
+          <motion.div
+            key={pathname}
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-ink"
+            initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+            animate={{ clipPath: ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 100% 0%)'] }}
+            transition={{ duration: 0.9, times: [0, 0.45, 1], ease: [0.76, 0, 0.24, 1] }}
+          >
+            <span className="page-wipe-line absolute inset-x-0 bottom-0 h-1 bg-accent" />
+            <span className="flex gap-2">
+              <span className="chip-pulse h-3 w-3 rounded-full bg-accent" />
+              <span className="chip-pulse h-3 w-3 rounded-full bg-accent-on-ink" />
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <motion.div
+        key={pathname}
+        initial={animate ? (reduce ? { opacity: 0 } : { opacity: 0, y: 32 }) : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduce ? { duration: 0.2 } : { duration: 0.6, delay: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+      >
+        {outlet}
+      </motion.div>
+    </>
+  );
+}
+
 function Layout() {
   return (
     <>
@@ -47,9 +112,10 @@ function Layout() {
         Vai al contenuto
       </a>
       <ScrollManager />
+      <GlowTracker />
       <Header />
       <main id="contenuto" tabIndex={-1} className="relative z-10 bg-canvas">
-        <Outlet />
+        <PageTransition />
       </main>
       <Footer />
     </>

@@ -19,7 +19,7 @@ export function Clients({ withHeading = true }: { withHeading?: boolean }) {
             <p className="text-caption text-fg-muted">Ringraziamo i clienti che ci hanno autorizzato alla pubblicazione.</p>
           </Reveal>
         )}
-        <RevealGroup as="ul" className={cn('grid grid-cols-2 border-l border-t md:grid-cols-4 lg:grid-cols-8', withHeading && 'mt-8')}>
+        <RevealGroup as="ul" className={cn('grid grid-cols-2 overflow-hidden rounded-xl border-l border-t md:grid-cols-4 lg:grid-cols-8', withHeading && 'mt-8')}>
           {clients.map((c, i) => (
             <RevealItem
               as="li"
