@@ -30,8 +30,8 @@ export function ContainerScroll({ children, header }: { children: ReactNode; hea
     <div ref={ref} className="relative">
       {header}
       <div className="relative" style={{ perspective: '1200px' }}>
-        <motion.div aria-hidden="true" className="absolute inset-0 border border-border-strong bg-muted" style={{ rotate: fanA, y: lift, scale }} />
-        <motion.div aria-hidden="true" className="absolute inset-0 border border-border-strong bg-surface" style={{ rotate: fanB, y: lift, scale }} />
+        <motion.div aria-hidden="true" className="absolute inset-0 rounded-lg border border-border-strong bg-muted" style={{ rotate: fanA, y: lift, scale }} />
+        <motion.div aria-hidden="true" className="absolute inset-0 rounded-lg border border-border-strong bg-surface" style={{ rotate: fanB, y: lift, scale }} />
         <motion.div className="relative origin-bottom" style={{ rotateX: rotate, scale, y: lift }}>
           {children}
         </motion.div>

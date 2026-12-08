@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { Clients } from '@/components/sections/Clients';
 import { FinalCta } from '@/components/sections/FinalCta';
+import { Services } from '@/components/sections/Services';
 import { Seo } from '@/lib/seo';
 
 const roles = [
@@ -69,7 +70,9 @@ export default function Company() {
 
       <Clients />
 
-      <section id="carriere" aria-labelledby="carriere-title" className="section-y border-t bg-surface">
+      <Services />
+
+      <section id="carriere" aria-labelledby="carriere-title" className="section-y border-t bg-canvas">
         <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow text-accent">Lavora con noi</p>
@@ -90,7 +93,7 @@ export default function Company() {
         </div>
       </section>
 
-      <section id="partner" aria-labelledby="partner-title" className="section-y border-t bg-canvas">
+      <section id="partner" aria-labelledby="partner-title" className="section-y border-t bg-surface">
         <Reveal className="container-site grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-accent">Partners Program</p>

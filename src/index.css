@@ -54,3 +54,41 @@
   .range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 0; background: theme('colors.accent.DEFAULT'); border: 2px solid theme('colors.ink.DEFAULT'); }
   .range:focus-visible::-webkit-slider-thumb { outline: 2px solid theme('colors.ring'); outline-offset: 2px; }
 }
+
+/* ---------- v5 "high tech": effetti da 21st.dev rifatti con i colori del logo ---------- */
+@property --shine-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes shine-spin { to { --shine-angle: 360deg; } }
+@keyframes circuit-flow { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes circuit-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes chip-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes caret { 50% { opacity: 0; } }
+
+@layer utilities {
+  /* Bordo luminoso che gira attorno alla scheda (21st.dev shine-border / border-beam) */
+  .shine-border { position: relative; isolation: isolate; }
+  .shine-border::before {
+    content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 2px;
+    background: conic-gradient(from var(--shine-angle), transparent 0 62%, theme('colors.accent.DEFAULT') 75%, theme('colors.accent-on-ink.DEFAULT') 88%, transparent 100%);
+    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: shine-spin 5s linear infinite; pointer-events: none;
+  }
+  /* Bagliore che segue il mouse (21st.dev spotlight) */
+  .spot-glow { background: radial-gradient(circle at center, theme('colors.accent-on-ink.DEFAULT') 0%, transparent 65%); filter: blur(24px); }
+  .spot-glow-red { background: radial-gradient(circle at center, theme('colors.accent.DEFAULT') 0%, transparent 65%); filter: blur(24px); }
+  /* Alone di fondo della prima schermata */
+  .hero-halo { background: radial-gradient(60% 50% at 70% 30%, theme('colors.brand.blue') 0%, transparent 70%), radial-gradient(40% 40% at 15% 90%, theme('colors.accent.DEFAULT') 0%, transparent 70%); opacity: 0.45; filter: blur(64px); }
+  /* Circuito dati: impulsi lungo i percorsi (21st.dev cpu-architecture) */
+  .circuit-path { stroke-dasharray: 100 100; animation: circuit-draw 1.4s ease-out both; }
+  .circuit-dot { animation: circuit-flow 4s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+  .chip-pulse { animation: chip-pulse 2.4s ease-in-out infinite; }
+  .stop-red { stop-color: theme('colors.accent.DEFAULT'); }
+  .stop-blue { stop-color: theme('colors.accent-on-ink.DEFAULT'); }
+  .stop-white { stop-color: theme('colors.on-ink.DEFAULT'); }
+  .stop-clear { stop-color: transparent; }
+  .caret::after { content: ''; display: inline-block; width: 0.07em; height: 0.85em; margin-left: 0.08em; vertical-align: -0.08em; background: theme('colors.accent.DEFAULT'); animation: caret 1s steps(1) infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .shine-border::before, .circuit-dot, .chip-pulse, .caret::after { animation: none; }
+    .circuit-path { animation: none; stroke-dasharray: none; }
+  }
+}

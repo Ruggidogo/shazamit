@@ -93,7 +93,8 @@ export default {
     letterSpacing: { normal: '0em', eyebrow: '0.08em', widest: '0.16em' },
     lineHeight: {},
     // §8 Forme: niente pill
-    borderRadius: { none: '0px', sm: '0px', md: '0px' },
+    // v5: angoli morbidi (richiesta di Ruggero, 8 dic 2026)
+    borderRadius: { none: '0px', sm: '8px', DEFAULT: '12px', md: '16px', lg: '24px', xl: '32px', full: '9999px' },
     borderWidth: { DEFAULT: '1px', 0: '0px' },
     borderColor: ({ theme }) => ({ ...theme('colors'), DEFAULT: colors.border.DEFAULT }),
     outlineWidth: { 2: '2px' },
@@ -101,10 +102,8 @@ export default {
     // §11 Divieti: nessuna ombra, nessun gradiente, nessun blur/glass
     boxShadow: { none: 'none' },
     dropShadow: {},
-    backgroundImage: {},
-    gradientColorStops: {},
-    blur: {},
-    backdropBlur: {},
+    // v5 "high tech": bagliori e sfumature ammessi solo tramite classi in index.css (colori del logo)
+    blur: { DEFAULT: '8px', xl: '24px', '3xl': '64px' },
     // §6 Layout
     maxWidth: { none: 'none', full: '100%', container: '1280px', prose: '65ch', measure: '60rem' },
     // §10 Interazione: hover 200ms ease-out

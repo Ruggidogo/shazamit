@@ -1,4 +1,6 @@
 // Verifica i divieti di design-system/MASTER.md sul codice sorgente.
+// v5 (dic 2026): angoli arrotondati, sfumature e bagliori ora ammessi (sito "high tech"); restano vietati
+// colori fuori palette, valori arbitrari, ombre e stili inline.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -7,10 +9,7 @@ const rules = [
   [/\b[a-z]+-\[[^\]]+\]/, 'valore arbitrario Tailwind'],
   [/#[0-9a-fA-F]{3,8}\b(?![^'"]*['"]\s*:)/, 'colore esadecimale fuori da tailwind.config'],
   [/href=["']#["']/, 'href="#"'],
-  [/\brounded-(full|lg|xl|2xl|3xl)\b/, 'raggio fuori sistema / bottone pill'],
   [/\bshadow-(?!none)\w+/, 'ombra'],
-  [/gradient/i, 'gradiente'],
-  [/backdrop-|blur\(/, 'glassmorphism / blur'],
   [/style=\{\{[^}]*(color|fontSize|padding|margin|borderRadius|boxShadow)/, 'stile inline fuori sistema'],
 ];
 

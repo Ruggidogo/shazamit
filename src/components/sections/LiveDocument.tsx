@@ -39,7 +39,7 @@ export function LiveDocument() {
   const bump = () => setRuns((r) => r + 1);
 
   return (
-    <div className="border border-ink bg-surface">
+    <div className="overflow-hidden rounded-lg border border-ink bg-surface">
       {/* barra superiore: modalità + contatore */}
       <div className="flex flex-col border-b border-ink md:flex-row md:items-stretch md:justify-between">
         <div role="tablist" aria-label="Tipo di documento" className="flex">

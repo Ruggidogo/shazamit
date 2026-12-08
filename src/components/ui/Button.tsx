@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 
 /** §9 Bottoni: radius-sm, padding 12/24, DM Sans 500 16px, hover = cambio colore 200ms */
 const base =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border px-6 py-3 font-sans text-body font-medium transition-colors';
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border px-6 py-3 font-sans text-body font-medium transition-colors';
 
 const variants = {
   primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',

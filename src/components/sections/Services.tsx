@@ -5,7 +5,7 @@ import { ScrollTimeline } from '../ui/scroll-timeline';
 import { TextLink } from '../ui/TextLink';
 
 /** Metodo / Servizi: linea del tempo che si traccia scorrendo (21st.dev scroll-timeline). */
-export function Services() {
+export function Services({ index }: { index?: string }) {
   return (
     <section id="servizi" aria-labelledby="servizi-title" className="section-y bg-surface">
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
@@ -13,7 +13,7 @@ export function Services() {
           <div className="lg:sticky lg:top-32">
             <SectionHeading
               id="servizi-title"
-              index="06"
+              index={index}
               eyebrow="Servizi"
               title="Siamo anzitutto consulenti."
               intro="Partiamo dall’analisi delle vostre esigenze e solo dopo un attento studio di fattibilità proponiamo il software. Ogni soluzione acquista valore solo se accompagnata da un supporto eccellente."

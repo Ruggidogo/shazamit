@@ -6,6 +6,7 @@ import { caseStudies } from '@/data/site';
 import { cn } from '@/lib/cn';
 import { ButtonLink } from '../ui/Button';
 import { SectionHeading } from '../ui/SectionHeading';
+import { Spotlight } from '../ui/spotlight';
 
 /**
  * Casi cliente come fogli che si impilano scorrendo (pattern 21st.dev @abushaidislam7/sticky-services-stack):
@@ -37,8 +38,8 @@ export function CaseStack() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="case-title"
-            index="05"
-            eyebrow="Case study"
+            index="04"
+            eyebrow="I risultati"
             title="Risultati misurabili, non promesse."
             intro="Progetti reali realizzati con le soluzioni che distribuiamo. Scorrete: ogni caso si posa sul precedente."
           />
@@ -82,8 +83,9 @@ function Card({
 
   return (
     <div className={cn('sticky', TOPS[i % TOPS.length])}>
-      <motion.article style={{ scale }} className={cn('origin-top border', tone.card)}>
-        <Link to={`/case-study/${c.slug}`} className="group grid min-h-screen-60 cursor-pointer grid-cols-1 gap-8 p-6 md:p-12 lg:grid-cols-12">
+      <motion.article style={{ scale }} className={cn('relative isolate origin-top overflow-hidden rounded-xl border', tone.card)}>
+        <Spotlight tone={i === 2 ? 'blue' : 'red'} size={420} />
+        <Link to={`/case-study/${c.slug}`} className="group relative z-10 grid min-h-screen-60 cursor-pointer grid-cols-1 gap-8 p-6 md:p-12 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-8 lg:col-span-7">
             <div>
               <p className={cn('eyebrow', tone.accent)}>

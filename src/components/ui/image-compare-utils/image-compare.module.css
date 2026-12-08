@@ -1,17 +1,17 @@
 /* Da 21st.dev @kuratlielia/image-compare, rifatto sui token Shazam: angoli vivi, niente ombre né vetro smerigliato. */
-.root { position: relative; display: block; width: 100%; overflow: clip; container-type: size; isolation: isolate; border: 1px solid theme('colors.ink.DEFAULT'); background: theme('colors.surface'); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.root { position: relative; display: block; width: 100%; overflow: clip; container-type: size; isolation: isolate; border-radius: 24px; border: 1px solid theme('colors.ink.DEFAULT'); background: theme('colors.surface'); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .root[data-orientation="vertical"] { cursor: ns-resize; touch-action: pan-x; }
 .layer { position: absolute; inset: 0; }
 .layer :where(img, picture, video) { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 /* Etichette: targhetta piena blu notte, come i segnacapitolo. */
-.chip { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 4px 10px; background: theme('colors.ink.DEFAULT'); color: theme('colors.on-ink.DEFAULT'); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25rem; pointer-events: none; }
+.chip { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 4px 12px; border-radius: 9999px; background: theme('colors.ink.DEFAULT'); color: theme('colors.on-ink.DEFAULT'); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25rem; pointer-events: none; }
 .chip[data-place="end"] { right: 12px; left: auto; background: theme('colors.accent.DEFAULT'); }
 .chip[data-place="bottom"] { top: auto; bottom: 12px; }
 .pivot { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .rotor { position: absolute; top: 0; left: 0; width: 0; height: 0; }
 .line { position: absolute; top: calc((100cqw + 100cqh) * -1); left: -1px; width: 2px; height: calc((100cqw + 100cqh) * 2); background: theme('colors.accent.DEFAULT'); }
 .handleSlot { position: absolute; top: 0; left: 0; }
-.handle { position: absolute; top: 0; left: 0; display: grid; box-sizing: border-box; width: 44px; height: 44px; place-items: center; translate: -50% -50%; border: 1px solid theme('colors.accent.DEFAULT'); background: theme('colors.accent.DEFAULT'); color: theme('colors.on-accent'); pointer-events: auto; outline: 0 solid transparent; transition: background-color 200ms ease-out; }
+.handle { position: absolute; top: 0; left: 0; display: grid; box-sizing: border-box; width: 44px; height: 44px; place-items: center; translate: -50% -50%; border-radius: 9999px; border: 1px solid theme('colors.accent.DEFAULT'); background: theme('colors.accent.DEFAULT'); color: theme('colors.on-accent'); pointer-events: auto; outline: 0 solid transparent; transition: background-color 200ms ease-out; }
 .handle::after { content: ""; position: absolute; inset: -8px; }
 @media (hover: hover) and (pointer: fine) { .root:hover .handle { background: theme('colors.accent.hover'); } }
 .handle:focus-visible:not([data-quiet]) { outline: 2px solid theme('colors.ring'); outline-offset: 2px; }

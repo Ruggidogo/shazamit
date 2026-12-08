@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { solutions } from '@/data/solutions';
 import { cn } from '@/lib/cn';
 import { SectionHeading } from '../ui/SectionHeading';
+import { Spotlight } from '../ui/spotlight';
 import { TextLink } from '../ui/TextLink';
 import { SolutionIllustration } from '../illustrations/SolutionIllustration';
 
@@ -33,9 +34,9 @@ export function SolutionsExpand() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="soluzioni-title"
-            index="04"
+            index="03"
             onInk
-            eyebrow="Soluzioni"
+            eyebrow="Come lo facciamo"
             title="Ogni documento, dal dato alla stampa."
             intro="Software internazionali selezionati e portati in Italia in esclusiva, poi adattati ai vostri processi. Passate sopra le schede per aprirle."
           />
@@ -51,12 +52,13 @@ export function SolutionsExpand() {
               <li
                 key={s.slug}
                 className={cn(
-                  'group relative min-h-0 min-w-0 cursor-pointer overflow-hidden border transition-colors',
-                  on ? 'border-accent-on-ink bg-ink-hover' : 'border-border-on-ink bg-ink hover:bg-ink-hover',
+                  'group relative isolate min-h-0 min-w-0 cursor-pointer overflow-hidden rounded-lg border transition-colors',
+                  on ? 'shine-border border-transparent bg-ink-hover' : 'border-border-on-ink bg-ink hover:bg-ink-hover',
                 )}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
               >
+                <Spotlight size={360} />
                 {/* Etichetta verticale delle schede chiuse (desktop) */}
                 <span
                   aria-hidden="true"

@@ -29,7 +29,7 @@ const AccordionTrigger = React.forwardRef<
       {...props}
     >
       {children}
-      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center bg-accent text-on-accent" aria-hidden="true">
+      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent" aria-hidden="true">
         <Plus size={16} strokeWidth={2.5} className="transition-transform group-data-open:rotate-45" />
       </span>
     </AccordionPrimitive.Trigger>
