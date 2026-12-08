@@ -83,9 +83,9 @@ export default {
     spacing,
     fontSize,
     // §5 Font: solo Space Grotesk e DM Sans
-    // v3: Bodoni (tipografia italiana per eccellenza, Parma 1798) per i titoli, Public Sans per il testo
+    // v3.1: Newsreader (serif editoriale a basso contrasto, leggibile anche grande) per i titoli, Public Sans per il testo
     fontFamily: {
-      display: ['"Bodoni Moda Variable"', '"Bodoni Moda"', 'Georgia', 'serif'],
+      display: ['"Newsreader Variable"', '"Newsreader"', 'Georgia', 'serif'],
       sans: ['"Public Sans"', 'Arial', 'sans-serif'],
     },
     fontWeight: { regular: '400', medium: '500', semibold: '600', bold: '700' },
