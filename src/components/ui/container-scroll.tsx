@@ -19,9 +19,9 @@ export function ContainerScroll({ children, header }: { children: ReactNode; hea
   }, []);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
-  const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [mobile ? 18 : 32, 0]);
+  const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [mobile ? 10 : 32, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : mobile ? [0.9, 1] : [0.86, 1]);
-  const lift = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [80, 0]);
+  const lift = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [mobile ? 32 : 80, 0]);
   // I fogli sotto si aprono a ventaglio e si richiudono quando il foglio è dritto
   const fanA = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-4, 0]);
   const fanB = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [3, 0]);

@@ -38,8 +38,8 @@ const linkCls = 'inline-flex cursor-pointer py-3 text-fg-muted underline-offset-
 export function Footer() {
   return (
     <footer className="relative z-0 border-t bg-surface lg:sticky lg:bottom-0 motion-reduce:static">
-      <RevealGroup className="container-site grid grid-cols-1 gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-        <RevealItem className="flex flex-col gap-6 md:col-span-2 lg:col-span-3">
+      <RevealGroup className="container-site grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:gap-12 md:py-16 lg:grid-cols-12 lg:gap-8">
+        <RevealItem className="col-span-2 flex flex-col gap-6 lg:col-span-3">
           <Logo />
           <p className="max-w-prose text-fg-muted">
             Dal {company.since} software e servizi per generare, convertire, distribuire e proteggere i documenti aziendali.
@@ -69,7 +69,7 @@ export function Footer() {
           </RevealItem>
         ))}
 
-        <RevealItem className="lg:col-span-3">
+        <RevealItem className="col-span-2 md:col-span-1 lg:col-span-3">
           <h2 className="eyebrow text-fg">Contatti</h2>
           <ul className="mt-2 flex flex-col">
             <li>

@@ -160,7 +160,7 @@ function StatementInHouse() {
           </ul>
         </div>
       </div>
-      <div className="mt-6 grid grid-cols-4 gap-2">
+      <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {channels.map((c, k) => (
           <span
             key={c}

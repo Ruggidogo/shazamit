@@ -20,7 +20,7 @@ export function Manifesto() {
     <section aria-label="Cosa facciamo" className="on-ink bg-ink">
       <div ref={ref} className="container-site section-y">
         <ChapterMark n="01" label="Il problema" onInk className="mb-10" />
-        <p className="max-w-measure font-display text-h2 text-on-ink">
+        <p className="max-w-measure font-display text-h3 text-on-ink md:text-h2">
           {reduce
             ? TEXT
             : words.map((w, i) => (

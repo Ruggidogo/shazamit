@@ -33,10 +33,10 @@ export function Marquee() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-3 text-caption text-fg-muted transition-colors hover:text-fg"
+            className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 px-3 text-caption text-fg-muted transition-colors hover:text-fg"
           >
             {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-            {paused ? 'Riprendi' : 'Metti in pausa'}
+            <span className="sr-only md:not-sr-only">{paused ? 'Riprendi' : 'Metti in pausa'}</span>
           </button>
         )}
       </div>

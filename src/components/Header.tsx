@@ -20,7 +20,13 @@ export function Header() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    // Con il menu aperto la pagina sotto non scorre
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
   }, [open]);
 
   const isActive = (to: string) =>
@@ -64,7 +70,7 @@ export function Header() {
         </div>
       </div>
 
-      <div id={panelId} hidden={!open} className="border-t bg-surface lg:hidden">
+      <div id={panelId} hidden={!open} style={{ maxHeight: "calc(100dvh - 72px)" }} className="overflow-y-auto overscroll-contain border-t bg-surface lg:hidden">
         <nav aria-label="Menu mobile" className="container-site py-6">
           <ul className="flex flex-col">
             {nav.map((item) => (

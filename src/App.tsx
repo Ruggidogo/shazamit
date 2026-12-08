@@ -20,10 +20,20 @@ import SolutionDetail from '@/pages/SolutionDetail';
 import SectorPage from '@/pages/SectorPage';
 import NotFound from '@/pages/NotFound';
 
-/** Porta in cima a ogni cambio pagina; con un #hash scorre alla sezione e le sposta il focus. */
+
+
+/**
+ * Porta in cima a ogni cambio pagina (istantaneo: lo scroll "smooth" del CSS su mobile veniva
+ * interrotto dal cambio di altezza della pagina). Ripete il salto quando la tenda copre lo schermo,
+ * così la nuova pagina compare sempre dall'inizio. Con un #hash scorre alla sezione e le sposta il focus.
+ */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+  }, []);
+  useEffect(() => {
+    const top = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (el) {
@@ -33,7 +43,9 @@ function ScrollManager() {
         return;
       }
     }
-    window.scrollTo(0, 0);
+    top();
+    const t = window.setTimeout(top, 400);
+    return () => window.clearTimeout(t);
   }, [pathname, hash]);
   return null;
 }

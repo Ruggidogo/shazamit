@@ -38,7 +38,7 @@ export function SolutionsExpand() {
             onInk
             eyebrow="Come lo facciamo"
             title="Ogni documento, dal dato alla stampa."
-            intro="Software internazionali selezionati e portati in Italia in esclusiva, poi adattati ai vostri processi. Passate sopra le schede per aprirle."
+            intro="Software internazionali selezionati e portati in Italia in esclusiva, poi adattati ai vostri processi. Aprite una scheda per i dettagli."
           />
           <TextLink to="/soluzioni" onInk>
             Tutte le soluzioni

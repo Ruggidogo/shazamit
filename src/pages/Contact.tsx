@@ -135,7 +135,7 @@ export default function Contact() {
             </ul>
           </Reveal>
 
-          <Reveal className="lg:col-span-7 lg:col-start-6">
+          <Reveal className="order-first lg:order-none lg:col-span-7 lg:col-start-6">
             <h2 className="text-h3 text-fg">Scriveteci</h2>
             <p className="mt-2 text-fg-muted">I campi contrassegnati con * sono obbligatori.</p>
             <form ref={formRef} noValidate onSubmit={onSubmit} className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">

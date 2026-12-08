@@ -21,7 +21,7 @@ export function Hero() {
       <div className="container-site relative pb-16 pt-12 lg:pb-24 lg:pt-16">
         <ContainerScroll
           header={
-            <div className="grid grid-cols-1 gap-12 pb-12 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-16">
+            <div className="grid grid-cols-1 gap-12 pb-8 md:pb-12 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-16">
               <div className="lg:col-span-6">
                 <p className="flex items-center gap-3 text-caption font-semibold uppercase tracking-widest text-accent-on-ink">
                   <span className="chip-pulse h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
@@ -44,7 +44,7 @@ export function Hero() {
                   </ButtonLink>
                 </div>
               </div>
-              <div className="lg:col-span-6">
+              <div className="hidden md:block lg:col-span-6">
                 <DataCircuit />
               </div>
             </div>
