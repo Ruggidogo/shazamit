@@ -32,3 +32,23 @@
   .section-y { @apply py-16 lg:py-24; }
   .eyebrow { @apply text-eyebrow uppercase; }
 }
+
+@layer utilities {
+  /* Marquee loghi: due copie della riga, traslazione di metà traccia. Pausa su hover, focus o pulsante. */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 48s linear infinite; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee.is-paused .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+}
+
+@layer components {
+  /* Cursore del calcolatore: traccia sottile inchiostro, manopola quadrata rossa 24px (area tocco 44px con padding verticale) */
+  .range { -webkit-appearance: none; appearance: none; background: transparent; padding: 10px 0; }
+  .range::-webkit-slider-runnable-track { height: 2px; background: theme('colors.ink.DEFAULT'); }
+  .range::-moz-range-track { height: 2px; background: theme('colors.ink.DEFAULT'); }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -11px; background: theme('colors.accent.DEFAULT'); border: 2px solid theme('colors.ink.DEFAULT'); }
+  .range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 0; background: theme('colors.accent.DEFAULT'); border: 2px solid theme('colors.ink.DEFAULT'); }
+  .range:focus-visible::-webkit-slider-thumb { outline: 2px solid theme('colors.ring'); outline-offset: 2px; }
+}
