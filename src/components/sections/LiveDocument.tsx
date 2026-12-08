@@ -12,7 +12,7 @@ import { EASE } from '@/lib/motion';
 
 type Mode = 'catalogo' | 'estratto';
 type Lang = 'it' | 'en' | 'de' | 'fr';
-type Finish = 'rovere' | 'noce' | 'bianco' | 'antracite';
+export type Finish = 'rovere' | 'noce' | 'bianco' | 'antracite';
 
 const FINISHES: Record<Finish, { cls: string; label: Record<Lang, string> }> = {
   rovere: { cls: 'fill-finish-rovere', label: { it: 'Rovere naturale', en: 'Natural oak', de: 'Eiche natur', fr: 'Chêne naturel' } },
@@ -202,7 +202,7 @@ function Catalogo({ onChange }: { onChange: () => void }) {
   );
 }
 
-function Chair({ finish }: { finish: Finish }) {
+export function Chair({ finish }: { finish: Finish }) {
   const reduce = useReducedMotion();
   return (
     <svg viewBox="0 0 120 140" className="h-auto w-3/4" aria-hidden="true">
@@ -351,7 +351,7 @@ function Row({ k, label, value }: { k: string; label: string; value: string }) {
  * Quando cambia `k`, il contenuto entra con una sottolineatura rossa che si ritira:
  * l'occhio vede esattamente cosa il software ha appena ricomposto.
  */
-function Flash({ k, children, className, as = 'p' }: { k: string; children: ReactNode; className?: string; as?: 'p' | 'h3' | 'span' }) {
+export function Flash({ k, children, className, as = 'p' }: { k: string; children: ReactNode; className?: string; as?: 'p' | 'h3' | 'span' }) {
   const reduce = useReducedMotion();
   const first = useRef(true);
   useEffect(() => {

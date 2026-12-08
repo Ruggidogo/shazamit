@@ -8,31 +8,30 @@
 const colors = {
   transparent: 'transparent',
   current: 'currentColor',
-  // Carta e inchiostro (v3 "Prova di stampa")
-  canvas: '#F5F5F2',
+  // v4: palette presa dal logo Shazam I.T. (rosso #C92E27, blu #136C8D) su bianco
+  canvas: '#F2F6F8',
   surface: '#FFFFFF',
-  muted: '#EBEBE6',
-  ink: { DEFAULT: '#111111', hover: '#262626' },
-  fg: { DEFAULT: '#111111', muted: '#595959' },
-  secondary: '#333333',
-  // Rosso Shazam, dal logo: colore "a tinta piatta" per CTA, link e stati attivi
+  muted: '#E4ECF0',
+  // "ink" = blu notte Shazam, derivato dal blu del logo: superfici scure, bordi forti
+  ink: { DEFAULT: '#0B3B50', hover: '#0E4A63' },
+  fg: { DEFAULT: '#142229', muted: '#4F6470' },
+  secondary: '#2B3A42',
+  // Rosso Shazam: CTA e accenti
   accent: { DEFAULT: '#C92E27', hover: '#A3221C' },
   'on-accent': '#FFFFFF',
-  // Blu Shazam, dal logo: solo per segni di registro e dettagli di stampa
+  // Blu Shazam: etichette, link secondari, segni grafici
   brand: { blue: '#136C8D' },
-  // Inchiostri di quadricromia: solo per la barra di controllo colore, mai per testo
   // Finiture del catalogo dimostrativo in home (solo illustrazione)
   finish: { rovere: '#B8875A', noce: '#6B4A2F', bianco: '#E9E7E1', antracite: '#3C3C3C' },
-  cmyk: { c: '#00A0E3', m: '#E5007E', y: '#FFED00', k: '#111111' },
-  border: { DEFAULT: '#DADAD5', strong: '#767676' },
-  ring: '#111111',
+  border: { DEFAULT: '#D5E0E6', strong: '#6F8591' },
+  ring: '#136C8D',
   danger: '#C92E27',
   'on-danger': '#FFFFFF',
-  // Superfici scure (inchiostro pieno)
-  'on-ink': { DEFAULT: '#FFFFFF', subtle: '#CFCFCF', muted: '#9E9E9E' },
-  'accent-on-ink': { DEFAULT: '#FF6F61', hover: '#FF948A' },
-  'ink-on-accent': '#111111',
-  'border-on-ink': '#3A3A3A',
+  // Superfici blu notte
+  'on-ink': { DEFAULT: '#FFFFFF', subtle: '#C6DCE6', muted: '#9FC3D3' },
+  'accent-on-ink': { DEFAULT: '#7FC4E0', hover: '#A6D7EA' },
+  'ink-on-accent': '#0B3B50',
+  'border-on-ink': '#23566C',
   'ring-on-ink': '#FFFFFF',
 };
 

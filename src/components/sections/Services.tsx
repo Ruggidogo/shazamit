@@ -6,12 +6,13 @@ import { TextLink } from '../ui/TextLink';
 /** Metodo / Servizi (§2.6): timeline numerata, niente icone. */
 export function Services() {
   return (
-    <section id="servizi" aria-labelledby="servizi-title" className="section-y border-t bg-canvas">
+    <section id="servizi" aria-labelledby="servizi-title" className="section-y bg-surface">
       <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <SectionHeading
               id="servizi-title"
+              index="07"
               eyebrow="Servizi"
               title="Siamo anzitutto consulenti."
               intro="Partiamo dall’analisi delle vostre esigenze e solo dopo un attento studio di fattibilità proponiamo il software. Ogni soluzione acquista valore solo se accompagnata da un supporto eccellente."

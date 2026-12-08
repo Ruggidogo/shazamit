@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ButtonLink } from '../ui/Button';
 import { EASE } from '@/lib/motion';
+import { ChapterMark } from '../ui/ChapterMark';
 
 /**
  * "Quanto vi costa oggi?" Calcolatore onesto: moltiplica solo i numeri che inserisce il visitatore
@@ -29,10 +30,11 @@ export function Calculator() {
 
   return (
     <section aria-labelledby={`${id}-t`} className="bg-canvas">
-      <div className="container-site section-y grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div className="container-site section-y">
+        <ChapterMark n="04" label="Fate due conti" className="mb-10" />
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="eyebrow text-accent">Fate due conti</p>
-          <h2 id={`${id}-t`} className="mt-4 text-h1 text-fg">
+          <h2 id={`${id}-t`} className="text-h2 text-fg">
             Quanto vi costano oggi i vostri cataloghi?
           </h2>
           <p className="mt-6 max-w-prose text-body-lg text-secondary">
@@ -93,6 +95,7 @@ export function Calculator() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

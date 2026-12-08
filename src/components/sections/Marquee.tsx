@@ -23,10 +23,10 @@ export function Marquee() {
   );
 
   return (
-    <section aria-labelledby="referenze-title" className="border-y border-ink bg-surface">
+    <section aria-labelledby="referenze-title" className="border-b border-border bg-surface">
       <div className="container-site flex items-center justify-between gap-4 py-4">
-        <h2 id="referenze-title" className="text-caption font-semibold uppercase tracking-widest text-fg">
-          Stampano con noi
+        <h2 id="referenze-title" className="font-sans text-caption font-semibold uppercase tracking-widest text-brand-blue">
+          {clients.length} marchi italiani che ci autorizzano a citarli
         </h2>
         {!reduce && (
           <button

@@ -14,11 +14,12 @@ import { Reveal } from '../ui/Reveal';
  */
 export function CaseStudies() {
   return (
-    <section id="case-study" aria-labelledby="case-title" className="section-y border-t bg-surface">
+    <section id="case-study" aria-labelledby="case-title" className="section-y bg-canvas">
       <div className="container-site">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="case-title"
+            index="06"
             eyebrow="Case study"
             title="Risultati misurabili, non promesse."
             intro="Progetti reali realizzati con le soluzioni che distribuiamo: tempi ridotti, errori azzerati, documenti protetti."

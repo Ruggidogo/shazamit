@@ -7,10 +7,10 @@ const base =
   'inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border px-6 py-3 font-sans text-body font-medium transition-colors';
 
 const variants = {
-  primary: 'border-ink bg-ink text-on-ink hover:border-ink-hover hover:bg-ink-hover',
+  primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
   accent: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
   secondary: 'border-border-strong bg-surface text-fg hover:bg-muted',
-  onInk: 'border-accent-on-ink bg-accent-on-ink text-ink-on-accent hover:border-accent-on-ink-hover hover:bg-accent-on-ink-hover',
+  onInk: 'border-on-ink bg-accent text-on-accent hover:bg-accent-hover',
   onInkSecondary: 'border-on-ink-muted bg-ink text-on-ink hover:border-on-ink hover:bg-ink-hover',
 };
 

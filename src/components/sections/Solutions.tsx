@@ -19,7 +19,7 @@ import { SolutionIllustration } from '../illustrations/SolutionIllustration';
 export function Solutions({ withHeading = true }: { withHeading?: boolean }) {
   const [active, setActive] = useState(0);
   return (
-    <section id="soluzioni" aria-labelledby="soluzioni-title" className="section-y border-t bg-canvas">
+    <section id="soluzioni" aria-labelledby="soluzioni-title" className="section-y bg-surface">
       <div className="container-site">
         {!withHeading && (
           <h2 id="soluzioni-title" className="sr-only">
@@ -30,6 +30,7 @@ export function Solutions({ withHeading = true }: { withHeading?: boolean }) {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               id="soluzioni-title"
+              index="05"
               eyebrow="Soluzioni"
               title="Ogni documento, dal dato alla stampa."
               intro="Selezioniamo i migliori software internazionali, li sottoponiamo a stress test e li portiamo in Italia in esclusiva. Poi li adattiamo ai vostri processi."

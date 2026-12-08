@@ -1,4 +1,5 @@
 import { Hero } from '@/components/sections/Hero';
+import { TryIt } from '@/components/sections/TryIt';
 import { Marquee } from '@/components/sections/Marquee';
 import { Manifesto } from '@/components/sections/Manifesto';
 import { Sectors } from '@/components/sections/Sectors';
@@ -16,6 +17,7 @@ export default function Home() {
       <Seo description="Cataloghi, listini e comunicazioni ai clienti generati in automatico dai vostri dati, con software installato nei vostri server. Shazam I.T., Forlì, dal 1993." />
       <Hero />
       <Marquee />
+      <TryIt />
       <Manifesto />
       <Sectors />
       <ScrollStory />

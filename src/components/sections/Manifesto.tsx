@@ -16,10 +16,10 @@ export function Manifesto() {
   const words = TEXT.split(' ');
 
   return (
-    <section aria-label="Cosa facciamo" className="bg-canvas">
+    <section aria-label="Cosa facciamo" className="on-ink bg-ink">
       <div ref={ref} className="container-site section-y">
-        <p className="eyebrow text-accent">Il problema che risolviamo</p>
-        <p className="mt-8 max-w-measure font-display text-h2 text-fg">
+        <p className="eyebrow text-accent-on-ink">Il problema che risolviamo</p>
+        <p className="mt-8 max-w-measure font-display text-h2 text-on-ink">
           {reduce
             ? TEXT
             : words.map((w, i) => (

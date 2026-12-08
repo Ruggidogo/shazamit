@@ -11,11 +11,12 @@ import { Reveal, RevealGroup, RevealItem } from '../ui/Reveal';
  */
 export function Sectors() {
   return (
-    <section id="settori" aria-labelledby="settori-title" className="section-y border-t bg-canvas">
+    <section id="settori" aria-labelledby="settori-title" className="section-y bg-surface">
       <div className="container-site">
         <SectionHeading
           id="settori-title"
-          eyebrow="Dove siamo specialisti"
+          index="02"
+          eyebrow="I nostri settori"
           title="Due mondi, lo stesso principio: il documento nasce dai dati."
           intro="Trent’anni di progetti ci hanno portato dove il nostro lavoro fa più differenza: i cataloghi di chi produce e le comunicazioni di chi gestisce denaro."
         />
