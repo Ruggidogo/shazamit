@@ -81,7 +81,7 @@ export default function ArticleDetail() {
               <ArrowLeft size={16} aria-hidden="true" /> Articoli
             </Link>
             <p className="eyebrow mt-8 text-accent-on-ink">
-              {sector?.nav} · <time dateTime={a.date}>{date}</time> · {a.readingMinutes} minuti di lettura
+              {sector?.nav ?? a.label} · <time dateTime={a.date}>{date}</time> · {a.readingMinutes} minuti di lettura
             </p>
             <h1 className="mt-4 max-w-prose text-h1 text-on-ink">{a.title}</h1>
             <p className="mt-6 max-w-prose text-lead text-on-ink-subtle">{a.description}</p>
@@ -97,7 +97,7 @@ export default function ArticleDetail() {
                 </Fragment>
               ))}
               <div className="mt-12 flex flex-col gap-4 border-t pt-8 md:flex-row">
-                <ButtonLink to={`/contatti?richiesta=demo&settore=${a.sector === 'arredo-design' ? 'arredo' : 'finanza'}`}>Prenota 30 minuti</ButtonLink>
+                <ButtonLink to={a.sector === 'sicurezza' ? '/contatti' : `/contatti?richiesta=demo&settore=${a.sector === 'arredo-design' ? 'arredo' : 'finanza'}`}>Prenota 30 minuti</ButtonLink>
                 {sector && (
                   <ButtonLink to={`/settori/${sector.slug}`} variant="secondary">
                     {sector.nav}: come lavoriamo

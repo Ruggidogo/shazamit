@@ -24,7 +24,7 @@ export default function ArticleList() {
             <RevealItem as="li" key={a.slug} className="border-b">
               <Link to={`/articoli/${a.slug}`} className="group flex cursor-pointer flex-col gap-2 py-8 md:flex-row md:items-baseline md:justify-between md:gap-8">
                 <div>
-                  <p className="eyebrow text-accent">{sectorBySlug(a.sector)?.nav}</p>
+                  <p className="eyebrow text-accent">{sectorBySlug(a.sector)?.nav ?? a.label}</p>
                   <h2 className="mt-2 text-h3 text-fg transition-colors group-hover:text-accent">{a.title}</h2>
                   <p className="mt-2 max-w-prose text-fg-muted">{a.description}</p>
                 </div>

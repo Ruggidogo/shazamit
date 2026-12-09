@@ -6,7 +6,9 @@ export type Block =
 
 export type Article = {
   slug: string;
-  sector: 'arredo-design' | 'banche-assicurazioni';
+  sector: 'arredo-design' | 'banche-assicurazioni' | 'sicurezza';
+  /** Etichetta mostrata quando l'articolo non appartiene a un settore. */
+  label?: string;
   title: string;
   seoTitle: string;
   description: string;
@@ -16,6 +18,35 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: 'stampa-anticontraffazione-documenti',
+    sector: 'sicurezza',
+    label: 'Sicurezza documenti',
+    title: 'Stampa anticontraffazione: come proteggere certificati e documenti con le stampanti che avete già',
+    seoTitle: 'Stampa anticontraffazione dei documenti',
+    description:
+      'Microstampa, filigrane, sfondi anti-copia e verifica da smartphone: come rendere certificati, referti e fatture difficili da falsificare, su carta comune.',
+    date: '2026-12-09',
+    readingMinutes: 4,
+    body: [
+      { type: 'p', text: 'Un certificato di conformità, un referto, una fattura in contrassegno, un certificato anagrafico. Sono documenti che valgono qualcosa proprio perché sono originali, e per questo qualcuno ha interesse a copiarli o modificarli.' },
+      { type: 'p', text: 'La maggior parte delle frodi non crea un documento da zero: modifica quello vero. Cambia un nome, una data, un numero di serie, un importo. Con uno scanner e un programma di grafica bastano pochi minuti.' },
+      { type: 'h2', text: 'Serve davvero la carta di sicurezza?' },
+      { type: 'p', text: 'La soluzione classica è la carta prestampata con elementi di sicurezza. Funziona, ma ha tre limiti: costa, va gestita a magazzino come un valore, e protegge il foglio, non i dati stampati sopra. Un importo modificato su carta di sicurezza resta un importo modificato.' },
+      { type: 'p', text: 'L’alternativa è portare la protezione nella stampa stessa: gli elementi di sicurezza vengono generati insieme al documento, su carta comune e con le stampanti già in uso, e possono contenere proprio i dati da proteggere.' },
+      { type: 'h2', text: 'Le tecniche più usate' },
+      { type: 'ul', items: ['Microstampa: righe di testo così piccole da sembrare una linea continua. Una fotocopia o una scansione le rende illeggibili, e possono ripetere i dati del documento, come il nome o l’importo.', 'Filigrane stampate: un segno visibile solo inclinando il foglio sotto la luce, che le fotocopiatrici non riproducono.', 'Sfondi anti-copia: un motivo che sull’originale quasi non si vede e che nella fotocopia fa comparire una scritta come “COPIA”.', 'Elementi a inchiostro UV: invisibili a occhio nudo, compaiono sotto una lampada ultravioletta.', 'Codici di verifica: un codice stampato che contiene i dati principali del documento e che si controlla con uno smartphone.'] },
+      { type: 'p', text: 'Nessuna tecnica da sola è sufficiente. La protezione vera nasce dalla combinazione di più livelli, scelti in base al documento e a chi lo deve controllare.' },
+      { type: 'h2', text: 'La verifica conta quanto la stampa' },
+      { type: 'p', text: 'Un elemento di sicurezza serve solo se qualcuno lo controlla. Chi riceve il documento, che sia un ufficio, un cliente o un corriere, deve poter capire in pochi secondi se ha in mano l’originale. Per questo i sistemi più efficaci affiancano alla stampa un’app di verifica: si inquadra il codice e si confrontano i dati letti con quelli stampati.' },
+      { type: 'p', text: 'Un altro elemento utile è la tracciabilità: sapere chi ha stampato quale documento, quando e da quale postazione. Se un documento falso circola, si capisce da dove è partito.' },
+      { type: 'h2', text: 'Dove si usa' },
+      { type: 'ul', items: ['Certificati di conformità dei veicoli, che per il [Regolamento UE 167/2013](/case-study/certificati-conformita) devono avere caratteristiche contro la contraffazione.', '[Referti e certificati sanitari](/case-study/sanita), che non devono essere alterati.', '[Fatture in contrassegno](/case-study/fatture-contrassegno), dove l’importo può essere gonfiato prima della consegna.', '[Documenti di produzione](/case-study/anti-copia-produzione), dove una fotocopia non deve poter sostituire l’originale.', '[Certificati anagrafici](/case-study/certificati-anagrafici) emessi da più uffici.'] },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Installiamo SecureDocs Sentry, che applica microstampa, filigrane, sfondi anti-copia ed elementi UV ai documenti mentre vengono stampati, su carta comune e con le stampanti di rete che avete già. I documenti si verificano con l’app SecureDocs Mobile, per iOS e Android. [Scoprite la soluzione](/soluzioni/sicurezza-documenti).' },
+      { type: 'p', text: 'Se avete un documento che vi preoccupa, mandatecene un esempio senza dati reali: vi mostriamo come verrebbe protetto. [Scriveteci qui](/contatti).' },
+    ],
+  },
   {
     slug: 'convertire-afp-in-pdf',
     sector: 'banche-assicurazioni',
