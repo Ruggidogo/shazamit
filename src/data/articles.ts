@@ -17,6 +17,37 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'convertire-afp-in-pdf',
+    sector: 'banche-assicurazioni',
+    title: 'Convertire AFP in PDF: cosa serve davvero quando i file sono migliaia',
+    seoTitle: 'Convertire AFP in PDF: guida per banche e aziende',
+    description:
+      'I file AFP nascono da mainframe e AS/400 e non si aprono come un PDF. Perché la conversione non è banale e cosa controllare quando i documenti sono migliaia al giorno.',
+    date: '2026-12-09',
+    readingMinutes: 5,
+    body: [
+      { type: 'p', text: 'Chi lavora in una banca, in un’assicurazione o in un’azienda con un mainframe prima o poi incontra un file AFP. Di solito succede così: serve un estratto conto in PDF da mandare per email, o da mettere in archivio, e il documento esiste solo nel formato con cui va alla stampante di produzione.' },
+      { type: 'p', text: 'Un singolo file si gestisce in qualche modo. Il problema vero è quando i file sono migliaia al giorno, e devono uscire in PDF tutti, puntuali e identici alla versione stampata.' },
+      { type: 'h2', text: 'Che cos’è un file AFP' },
+      { type: 'p', text: 'AFP (Advanced Function Presentation) è un’architettura per la stampa di produzione nata in IBM negli anni ’80 e oggi mantenuta come standard aperto dall’[AFP Consortium](https://afpcinc.org). È pensata per volumi enormi: estratti conto, polizze, bollette, avvisi, stampati a milioni di pagine su sistemi z/OS, IBM i (AS/400) e simili.' },
+      { type: 'p', text: 'Un file AFP non è un documento autonomo come un PDF. Contiene il testo e la posizione degli elementi, ma spesso richiama risorse esterne:' },
+      { type: 'ul', items: ['font specifici per la stampa di produzione;', 'overlay, cioè gli sfondi fissi come la carta intestata o i riquadri del modulo;', 'page segment, cioè immagini come loghi e firme;', 'regole di impaginazione (form definition e page definition) che dicono come disporre i dati sulla pagina.'] },
+      { type: 'p', text: 'Se queste risorse non sono disponibili al momento della conversione, il PDF esce con font sbagliati, loghi mancanti o testi fuori posto.' },
+      { type: 'h2', text: 'Perché i convertitori online non vanno bene' },
+      { type: 'p', text: 'Per un file di prova trovato in rete un convertitore online può bastare. Per i documenti veri no, per due motivi.' },
+      { type: 'ol', items: ['Gli estratti conto e le polizze contengono dati personali e bancari dei clienti. Caricarli su un servizio esterno significa farli uscire dall’azienda, con tutto quello che comporta per il GDPR e, nel settore finanziario, per [DORA](/articoli/dora-documenti-clienti).', 'Un convertitore generico raramente ha le risorse giuste (font, overlay, immagini) con cui il file è stato prodotto, quindi il risultato non è fedele all’originale.'] },
+      { type: 'h2', text: 'Cosa controllare in una conversione di produzione' },
+      { type: 'p', text: 'Quando la conversione diventa un processo quotidiano, contano cose che con un file singolo non si vedono:' },
+      { type: 'ul', items: ['Fedeltà: il PDF deve essere identico alla versione stampata, con gli stessi font, overlay e immagini.', 'Volume e tempi: migliaia di documenti devono essere pronti entro la finestra notturna, non il giorno dopo.', 'Divisione: un unico file AFP spesso contiene i documenti di migliaia di clienti, che vanno separati in un PDF per cliente.', 'Indici: i dati come numero di conto o codice cliente devono accompagnare ogni PDF, per l’archivio e per l’invio email.', 'Archiviazione: per la conservazione a lungo termine serve spesso il formato PDF/A.', 'Automazione: la conversione deve partire da sola, senza qualcuno che apra i file a mano.'] },
+      { type: 'h2', text: 'Riscrivere le applicazioni o convertire il flusso?' },
+      { type: 'p', text: 'Quando serve un canale nuovo, come l’email o l’area clienti online, la tentazione è riscrivere i programmi che producono i documenti. È la strada più costosa e lenta: quei programmi spesso hanno decenni, funzionano bene e nessuno vuole toccarli.' },
+      { type: 'p', text: 'La strada più semplice è lasciare le applicazioni come sono e convertire il flusso in uscita. Il mainframe continua a produrre AFP, e un software di conversione lo trasforma in PDF, PCL o PostScript a seconda della destinazione: stampa, email o archivio.' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Installiamo nei vostri server iCONVERT, che converte i flussi IBM AFP in PDF, PCL e PostScript, e i nostri strumenti per [dividere, indicizzare e ottimizzare i PDF](/soluzioni/conversione-pdf). I dati dei clienti non escono dall’azienda, e siamo l’unico interlocutore per installazione e assistenza, in italiano.' },
+      { type: 'p', text: 'Il modo più semplice per capire se fa per voi è un test: ci mandate un campione di file AFP anonimizzato, con le relative risorse, e vi mostriamo il PDF che ne esce. [Chiedete il test gratuito](/contatti?richiesta=demo&settore=finanza).' },
+    ],
+  },
+  {
     slug: 'dora-documenti-clienti',
     sector: 'banche-assicurazioni',
     title: 'DORA e documenti ai clienti: cosa cambia per chi produce estratti conto e polizze',
