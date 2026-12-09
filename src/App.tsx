@@ -19,6 +19,9 @@ import SolutionsIndex from '@/pages/SolutionsIndex';
 import SolutionDetail from '@/pages/SolutionDetail';
 import SectorPage from '@/pages/SectorPage';
 import NotFound from '@/pages/NotFound';
+import ArticleList from '@/pages/ArticleList';
+import ArticleDetail from '@/pages/ArticleDetail';
+import { articles } from '@/data/articles';
 
 
 
@@ -156,6 +159,12 @@ const children: RouteObject[] & RouteRecord[] = [
     path: 'case-study/:slug',
     element: <CaseStudyDetail />,
     getStaticPaths: () => caseStudies.map((c) => `case-study/${c.slug}`),
+  },
+  { path: 'articoli', element: <ArticleList /> },
+  {
+    path: 'articoli/:slug',
+    element: <ArticleDetail />,
+    getStaticPaths: () => articles.map((a) => `articoli/${a.slug}`),
   },
   { path: 'azienda', element: <Company /> },
   { path: 'contatti', element: <Contact /> },

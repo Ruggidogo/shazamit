@@ -27,6 +27,7 @@ const groups = [
       { title: 'Chi siamo', to: '/azienda' },
       { title: 'Servizi', to: '/#servizi' },
       { title: 'Case study', to: '/case-study' },
+      { title: 'Articoli', to: '/articoli' },
       { title: 'Lavora con noi', to: '/azienda#carriere' },
       { title: 'Partners Program', to: '/azienda#partner' },
     ],

@@ -5,8 +5,8 @@
 /blog/database-publishing-cataloghi          /settori/arredo-design                 301
 /blog/output-management-banche-assicurazioni /settori/banche-assicurazioni          301
 /blog/sicurezza-documenti-watermark-dinamici /soluzioni/sicurezza-documenti         301
-/blog/*                                      /soluzioni                             301
-/blog                                        /soluzioni                             301
+/blog/*                                      /articoli                              301
+/blog                                        /articoli                              301
 /privacy-policy                              https://www.iubenda.com/privacy-policy/33078910                301
 /cookie-policy                               https://www.iubenda.com/privacy-policy/33078910/cookie-policy  301
 /unsubscribe                                 /contatti                              301

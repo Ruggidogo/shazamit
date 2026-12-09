@@ -39,12 +39,12 @@
     },
     {
       "source": "/blog/:path*",
-      "destination": "/soluzioni",
+      "destination": "/articoli",
       "permanent": true
     },
     {
       "source": "/blog",
-      "destination": "/soluzioni",
+      "destination": "/articoli",
       "permanent": true
     },
     {
