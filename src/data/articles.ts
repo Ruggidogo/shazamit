@@ -25,7 +25,7 @@ export const articles: Article[] = [
     title: 'Gestione documentale on premise: quando conviene tenere i documenti in casa',
     seoTitle: 'Gestione documentale on premise: quando conviene',
     description:
-      'Cloud o server aziendali? Come scegliere un sistema di gestione documentale (ECM), cosa guardare nel prezzo e quando l’installazione on premise è la scelta giusta.',
+      'Cloud o server aziendali? Come scegliere un sistema di gestione documentale (ECM), cosa guardare nel prezzo e quando conviene installarlo on premise.',
     date: '2026-12-09',
     readingMinutes: 5,
     body: [
