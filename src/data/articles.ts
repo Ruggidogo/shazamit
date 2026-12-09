@@ -43,7 +43,7 @@ export const articles: Article[] = [
       { type: 'ol', items: ['Dove vengono trattati i dati dei clienti, e chi può accedervi? La risposta deve stare nel contratto, non solo in una presentazione.', 'Se domani cambiamo fornitore, come recuperiamo modelli, dati e archivi, e in quanto tempo? È la base della vostra strategia di uscita.', 'Chi ci assiste in caso di incidente, in che tempi e in quale lingua? Gli incidenti gravi vanno classificati e segnalati all’autorità di vigilanza entro tempi stretti.'] },
       { type: 'p', text: 'Se una di queste risposte non è chiara, è il momento di rivedere il contratto o il sistema.' },
       { type: 'h2', text: 'Come lavoriamo noi' },
-      { type: 'p', text: 'Installiamo i software per la produzione dei documenti nella vostra infrastruttura, quindi i dati dei clienti non escono. Siamo l’unico interlocutore per vendita, installazione e assistenza, in italiano, e forniamo le informazioni che servono per il vostro registro e per la strategia di uscita.' },
+      { type: 'p', text: 'Installiamo i software per la produzione dei documenti nella vostra infrastruttura, quindi i dati dei clienti non escono. Siamo l’unico interlocutore per vendita, installazione e assistenza, in italiano.' },
       { type: 'p', text: 'Questo articolo è una sintesi divulgativa e non sostituisce il parere del vostro ufficio compliance. Se volete capire come si colloca il vostro sistema documentale rispetto a DORA, [parliamone 30 minuti](/contatti?richiesta=demo&settore=finanza).' },
     ],
   },
