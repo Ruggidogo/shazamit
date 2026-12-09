@@ -6,7 +6,7 @@ export type Block =
 
 export type Article = {
   slug: string;
-  sector: 'arredo-design' | 'banche-assicurazioni' | 'sicurezza';
+  sector: 'arredo-design' | 'banche-assicurazioni' | 'sicurezza' | 'documentale';
   /** Etichetta mostrata quando l'articolo non appartiene a un settore. */
   label?: string;
   title: string;
@@ -18,6 +18,103 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  {
+    slug: 'gestione-documentale-on-premise',
+    sector: 'documentale',
+    label: 'Gestione documentale',
+    title: 'Gestione documentale on premise: quando conviene tenere i documenti in casa',
+    seoTitle: 'Gestione documentale on premise: quando conviene',
+    description:
+      'Cloud o server aziendali? Come scegliere un sistema di gestione documentale (ECM), cosa guardare nel prezzo e quando l’installazione on premise è la scelta giusta.',
+    date: '2026-12-09',
+    readingMinutes: 5,
+    body: [
+      { type: 'p', text: 'Contratti, fatture, ordini, schede tecniche, pratiche del personale. In molte aziende questi documenti vivono sparsi tra cartelle di rete, allegati email e armadi. Trovarli richiede tempo, e nessuno sa con certezza quale sia la versione giusta.' },
+      { type: 'p', text: 'Un sistema di gestione documentale, o ECM (Enterprise Content Management), mette ordine: un unico archivio, regole su chi vede cosa, ricerca immediata e flussi che portano ogni documento alla persona che deve lavorarlo.' },
+      { type: 'h2', text: 'Cloud o on premise: la domanda giusta' },
+      { type: 'p', text: 'Oggi quasi tutte le offerte sono in cloud, e per molte aziende vanno benissimo. Ma non è l’unica strada. Un sistema on premise si installa sui server dell’azienda, e conviene soprattutto in quattro casi:' },
+      { type: 'ul', items: ['i documenti contengono dati riservati (clienti, personale, progetti, prezzi) che non si vogliono far uscire dall’azienda;', 'il sistema deve dialogare con il gestionale e con i database interni, che spesso non sono raggiungibili dall’esterno;', 'il settore è regolato e chiede di sapere sempre dove sono i dati e chi vi accede;', 'si preferisce un costo prevedibile nel tempo invece di un abbonamento che cresce con lo spazio occupato.'] },
+      { type: 'h2', text: 'Cosa guardare nel prezzo' },
+      { type: 'p', text: 'Molti sistemi documentali si vendono a moduli: l’archivio è una voce, il workflow un’altra, i moduli elettronici un’altra ancora. Il prezzo iniziale sembra basso, poi cresce a ogni esigenza nuova. Prima di scegliere conviene chiedere:' },
+      { type: 'ol', items: ['Cosa è incluso e cosa si paga a parte?', 'Il costo dipende dagli utenti registrati, da quelli collegati contemporaneamente o dallo spazio?', 'Quanto costa aggiungere un nuovo processo, per esempio l’approvazione delle fatture?', 'Chi fa l’assistenza, in che lingua e con che tempi?'] },
+      { type: 'h2', text: 'Gestione documentale e conservazione a norma non sono la stessa cosa' },
+      { type: 'p', text: 'Un dubbio frequente. Il sistema documentale serve a lavorare ogni giorno sui documenti: archiviarli, cercarli, approvarli. La conservazione digitale a norma, che dà valore legale nel tempo ai documenti informatici come le fatture elettroniche, segue regole specifiche e spesso si affida a un conservatore qualificato. I due sistemi lavorano insieme, ma sono cose diverse.' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Proponiamo DocRecord, una piattaforma di gestione documentale che si installa sui vostri server ed è in italiano. Comprende archivio, workflow e moduli elettronici, e si paga per utente collegato contemporaneamente, non per modulo: un nuovo processo non aggiunge costi di licenza. [Vedete la soluzione](/soluzioni/workflow-output-management).' },
+      { type: 'p', text: 'Se volete capire se fa per voi, partiamo da un processo che oggi vi fa perdere tempo. [Parliamone 30 minuti](/contatti).' },
+    ],
+  },
+  {
+    slug: 'ciclo-passivo-approvazione-fatture',
+    sector: 'documentale',
+    label: 'Gestione documentale',
+    title: 'Ciclo passivo: approvare le fatture e abbinarle agli ordini senza rincorrere nessuno',
+    seoTitle: 'Ciclo passivo: approvazione fatture e abbinamento ordini',
+    description:
+      'Con la fattura elettronica il problema non è più ricevere le fatture, ma controllarle e approvarle. Come automatizzare abbinamento agli ordini e approvazioni.',
+    date: '2026-12-09',
+    readingMinutes: 5,
+    body: [
+      { type: 'p', text: 'Dal 2019 in Italia le fatture tra aziende arrivano in formato elettronico tramite il Sistema di Interscambio. Ricevere le fatture non è più un problema. Il lavoro vero comincia dopo: capire a quale ordine si riferisce ogni fattura, verificare che quantità e prezzi tornino, farla approvare dalla persona giusta e registrarla.' },
+      { type: 'p', text: 'In molte aziende questa parte si fa ancora con email, fogli Excel e telefonate. Ed è lì che si perdono giorni.' },
+      { type: 'h2', text: 'Dove si inceppa il ciclo passivo' },
+      { type: 'ul', items: ['La fattura arriva in amministrazione, ma chi ha fatto l’ordine è in un altro reparto e deve confermare che la merce è arrivata.', 'L’approvatore è in ferie e la fattura resta ferma.', 'Importi o quantità non corrispondono all’ordine, e nessuno se ne accorge fino al pagamento.', 'I fornitori esteri mandano ancora fatture in PDF, da ricopiare a mano.', 'A fine anno nessuno sa dire chi ha approvato cosa, e quando.'] },
+      { type: 'h2', text: 'Come funziona un ciclo passivo automatico' },
+      { type: 'ol', items: ['La fattura entra nel sistema: il file elettronico dallo SDI, oppure il PDF del fornitore estero, da cui i dati vengono letti in automatico.', 'Il sistema la abbina all’ordine di acquisto aperto e controlla quantità e importi.', 'Se tutto torna, la fattura va avanti da sola. Se c’è una differenza, viene segnalata.', 'Le approvazioni seguono regole decise da voi, per esempio in base al fornitore o all’importo. Se l’approvatore è assente, la pratica passa al sostituto.', 'Ogni passaggio viene registrato: chi ha approvato, quando, con quali note.'] },
+      { type: 'p', text: 'Il risultato è che l’amministrazione smette di rincorrere le persone e si occupa solo delle eccezioni.' },
+      { type: 'h2', text: 'Cosa serve per partire' },
+      { type: 'p', text: 'Non serve cambiare gestionale. Il sistema documentale si collega al database degli ordini e dei fornitori che avete già, e i dati approvati si esportano verso la contabilità in formati standard come CSV o XML.' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Con DocRecord automatizziamo il ciclo passivo sui vostri server: lettura delle fatture, abbinamento agli ordini, approvazioni a più livelli e registro di controllo. È in italiano e si paga per utente collegato contemporaneamente. [Vedete la soluzione](/soluzioni/workflow-output-management) oppure [raccontateci come lavorate oggi](/contatti).' },
+    ],
+  },
+  {
+    slug: 'dematerializzazione-documenti-aziendali',
+    sector: 'documentale',
+    label: 'Gestione documentale',
+    title: 'Dematerializzazione dei documenti: da dove partire in un’azienda',
+    seoTitle: 'Dematerializzazione documenti: da dove partire',
+    description:
+      'Dematerializzare non vuol dire scansionare tutto. Come scegliere il primo processo, cosa digitalizzare davvero e come misurare il risultato in un’azienda.',
+    date: '2026-12-09',
+    readingMinutes: 4,
+    body: [
+      { type: 'p', text: 'Dematerializzare i documenti significa farli nascere, circolare e restare in forma digitale invece che su carta. Molti progetti però partono dalla parte sbagliata: si scansionano anni di archivio e alla fine si ha una copia digitale del disordine di prima.' },
+      { type: 'h2', text: 'Partire da un processo, non dall’archivio' },
+      { type: 'p', text: 'Il valore della dematerializzazione non sta nel PDF, ma nel lavoro che non si fa più: le copie da far firmare, i fogli che girano tra uffici, le ricerche negli armadi. Per questo conviene partire da un processo preciso, con tre caratteristiche:' },
+      { type: 'ul', items: ['si ripete spesso, ogni giorno o ogni settimana;', 'coinvolge più persone o più uffici;', 'oggi ha ritardi o errori che qualcuno sa già indicare.'] },
+      { type: 'p', text: 'Esempi tipici sono l’approvazione delle fatture passive, le richieste di acquisto, le richieste di ferie e trasferte, i moduli di non conformità in produzione, i contratti da firmare.' },
+      { type: 'h2', text: 'I quattro passi' },
+      { type: 'ol', items: ['Scegliere il processo e misurare com’è oggi: quanti documenti al mese, quanto tempo, quanti errori.', 'Ridisegnarlo in digitale: chi riceve cosa, chi approva, cosa succede se qualcuno è assente.', 'Sostituire la carta con moduli elettronici e workflow, collegati ai dati che l’azienda ha già.', 'Misurare di nuovo dopo tre mesi e passare al processo successivo.'] },
+      { type: 'h2', text: 'E l’archivio storico?' },
+      { type: 'p', text: 'L’archivio cartaceo si affronta dopo, e solo per quello che serve davvero consultare. Per i documenti che vanno conservati con valore legale esistono regole specifiche sulla conservazione digitale, da verificare con il vostro consulente.' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Con DocRecord gestiamo archivio, moduli elettronici e workflow in un’unica piattaforma installata sui vostri server, in italiano. Si paga per utente collegato contemporaneamente: dopo il primo processo, il secondo non aggiunge costi di licenza. [Vedete la soluzione](/soluzioni/workflow-output-management) oppure [scegliamo insieme il primo processo](/contatti).' },
+    ],
+  },
+  {
+    slug: 'modulistica-digitale-aziendale',
+    sector: 'documentale',
+    label: 'Gestione documentale',
+    title: 'Modulistica digitale: moduli aziendali con firma e approvazione automatica',
+    seoTitle: 'Modulistica digitale: moduli con firma e approvazione',
+    description:
+      'Dai moduli Word e PDF stampati ai moduli elettronici: campi che si compilano da soli, firma, approvazioni a più livelli e un archivio dove ritrovare tutto.',
+    date: '2026-12-09',
+    readingMinutes: 4,
+    body: [
+      { type: 'p', text: 'Richieste di acquisto, ferie, rimborsi spese, apertura di un nuovo cliente, segnalazioni di non conformità. Ogni azienda ha decine di moduli. Spesso sono file Word o PDF da stampare, compilare a penna, firmare e consegnare a mano o per email.' },
+      { type: 'p', text: 'Il problema non è il modulo in sé, ma quello che succede dopo: dati da ricopiare, firme da rincorrere, fogli che si perdono e nessuna traccia di chi ha deciso cosa.' },
+      { type: 'h2', text: 'Cosa cambia con un modulo elettronico' },
+      { type: 'ul', items: ['Campi che si adattano alle risposte: se la spesa supera una soglia, compare il campo per la giustificazione.', 'Dati che si compilano da soli, presi dai database aziendali: anagrafica del dipendente, codice cliente, centro di costo.', 'Firma direttamente sul modulo, anche da smartphone o tablet.', 'Approvazioni a più livelli, che partono da sole e passano al sostituto se qualcuno è assente.', 'Un archivio dove ogni modulo compilato si ritrova in pochi secondi.'] },
+      { type: 'h2', text: 'Quali moduli digitalizzare per primi' },
+      { type: 'p', text: 'Conviene partire da quelli che si compilano più spesso e che passano per più persone. Le richieste di acquisto e i rimborsi spese sono quasi sempre buoni candidati: tanti moduli, tante approvazioni, tanti ritardi.' },
+      { type: 'h2', text: 'Una nota sulla firma' },
+      { type: 'p', text: 'Per le approvazioni interne una firma elettronica sul modulo è di solito sufficiente. Per i documenti che richiedono una firma con pieno valore legale, come certi contratti, servono strumenti di firma qualificata: conviene chiarirlo con il vostro consulente prima di partire.' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Con DocRecord create moduli elettronici con campi condizionali, firma e workflow di approvazione, utilizzabili da computer e da dispositivi mobili, in italiano. Tutto resta sui vostri server, e i moduli compilati entrano direttamente nell’archivio documentale. [Vedete la soluzione](/soluzioni/workflow-output-management) oppure [mandateci un modulo che usate oggi](/contatti).' },
+    ],
+  },
   {
     slug: 'stampa-anticontraffazione-documenti',
     sector: 'sicurezza',

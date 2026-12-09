@@ -97,7 +97,7 @@ export default function ArticleDetail() {
                 </Fragment>
               ))}
               <div className="mt-12 flex flex-col gap-4 border-t pt-8 md:flex-row">
-                <ButtonLink to={a.sector === 'sicurezza' ? '/contatti' : `/contatti?richiesta=demo&settore=${a.sector === 'arredo-design' ? 'arredo' : 'finanza'}`}>Prenota 30 minuti</ButtonLink>
+                <ButtonLink to={!sector ? '/contatti' : `/contatti?richiesta=demo&settore=${a.sector === 'arredo-design' ? 'arredo' : 'finanza'}`}>Prenota 30 minuti</ButtonLink>
                 {sector && (
                   <ButtonLink to={`/settori/${sector.slug}`} variant="secondary">
                     {sector.nav}: come lavoriamo
