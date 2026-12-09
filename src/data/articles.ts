@@ -76,7 +76,7 @@ export const articles: Article[] = [
       { type: 'h2', text: 'E i dati restano in casa' },
       { type: 'p', text: 'Molte aziende dell’arredo non vogliono mandare listini e prezzi su piattaforme esterne. Le soluzioni che installiamo funzionano nei vostri server: i dati non escono dall’azienda e il sistema resta vostro.' },
       { type: 'h2', text: 'Da dove partire' },
-      { type: 'p', text: 'Il modo più semplice è una prova sui vostri dati. Ci mandate un estratto del listino e vi restituiamo 10 pagine generate in automatico, senza impegno. Lavoriamo così dal 1993 con aziende come Calligaris, Moroso e Stosa.' },
+      { type: 'p', text: 'Il modo più semplice è una prova sui vostri dati. Ci mandate il listino e il modello grafico, e durante la demo vi mostriamo il vostro listino impaginato in automatico, senza impegno. Lavoriamo così dal 1993 con aziende come Calligaris, Moroso e Stosa.' },
     ],
   },
 ];
