@@ -17,6 +17,37 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'dora-documenti-clienti',
+    sector: 'banche-assicurazioni',
+    title: 'DORA e documenti ai clienti: cosa cambia per chi produce estratti conto e polizze',
+    seoTitle: 'DORA e documenti ai clienti: cosa cambia',
+    description:
+      'Dal 17 gennaio 2025 DORA si applica a banche, assicurazioni e gestori. Anche i sistemi che producono estratti conto e polizze sono servizi ICT: cosa chiedere al fornitore.',
+    date: '2026-12-09',
+    readingMinutes: 5,
+    body: [
+      { type: 'p', text: 'Estratti conto, rendiconti, polizze, quietanze, comunicazioni di trasparenza: per una banca o un’assicurazione sono documenti obbligatori, che devono partire in tempo e senza errori. Dietro c’è quasi sempre un sistema informatico dedicato, che prende i dati dai sistemi centrali e li trasforma in documenti per la stampa, il PDF e l’email.' },
+      { type: 'p', text: 'Dal 17 gennaio 2025 questo sistema rientra a pieno titolo nel perimetro di DORA, il [Regolamento (UE) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) sulla resilienza operativa digitale del settore finanziario.' },
+      { type: 'h2', text: 'Che cos’è DORA, in breve' },
+      { type: 'p', text: 'DORA si applica a banche, imprese di investimento, gestori del risparmio, istituti di pagamento e imprese di assicurazione e riassicurazione. In Italia la vigilanza è di Banca d’Italia, Consob e IVASS, ciascuna per i propri soggetti. Il regolamento si regge su cinque aree, come le riassume la [Banca d’Italia](https://www.bancaditalia.it/media/approfondimenti/2024/regolamento-dora/index.html):' },
+      { type: 'ol', items: ['gestione del rischio ICT;', 'segnalazione degli incidenti ICT gravi;', 'test di resilienza operativa digitale;', 'gestione del rischio legato ai fornitori terzi di servizi ICT;', 'condivisione delle informazioni sulle minacce.'] },
+      { type: 'p', text: 'Per chi produce documenti ai clienti, il punto che pesa di più è il quarto.' },
+      { type: 'h2', text: 'Il sistema documentale è un servizio ICT' },
+      { type: 'p', text: 'Un software che genera e distribuisce estratti conto, con la sua manutenzione e assistenza, è un servizio ICT fornito da terzi. Se il documento supporta una funzione essenziale o importante, come spesso accade per le comunicazioni obbligatorie ai clienti, gli obblighi aumentano. In particolare DORA chiede di:' },
+      { type: 'ul', items: ['censire ogni accordo con fornitori ICT nel registro delle informazioni;', 'avere contratti con clausole precise su livelli di servizio, sicurezza, luogo in cui sono trattati i dati, diritti di accesso e di audit;', 'preparare una strategia di uscita, cioè sapere come cambiare fornitore o riportare il servizio in casa senza interrompere l’attività;', 'valutare il rischio di concentrazione, quando troppi servizi dipendono dallo stesso fornitore.'] },
+      { type: 'h2', text: 'Cloud o installato in casa: cosa cambia' },
+      { type: 'p', text: 'DORA non vieta il cloud e non rende automaticamente conforme un software installato nei propri server. Cambia però quanto è complesso dimostrare il controllo.' },
+      { type: 'p', text: 'Con un servizio in cloud i dati dei clienti escono dall’azienda: bisogna sapere in quale paese sono trattati, chi può accedervi e come si recuperano se il rapporto finisce. Con un software installato nei vostri server i dati restano dove sono già, e la strategia di uscita è più semplice: il sistema, i modelli dei documenti e i dati sono vostri.' },
+      { type: 'p', text: 'È uno dei motivi per cui molte banche e assicurazioni italiane continuano a produrre i documenti ai clienti in casa.' },
+      { type: 'h2', text: 'Tre domande da fare al vostro fornitore' },
+      { type: 'ol', items: ['Dove vengono trattati i dati dei clienti, e chi può accedervi? La risposta deve stare nel contratto, non solo in una presentazione.', 'Se domani cambiamo fornitore, come recuperiamo modelli, dati e archivi, e in quanto tempo? È la base della vostra strategia di uscita.', 'Chi ci assiste in caso di incidente, in che tempi e in quale lingua? Gli incidenti gravi vanno classificati e segnalati all’autorità di vigilanza entro tempi stretti.'] },
+      { type: 'p', text: 'Se una di queste risposte non è chiara, è il momento di rivedere il contratto o il sistema.' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Installiamo i software per la produzione dei documenti nella vostra infrastruttura, quindi i dati dei clienti non escono. Siamo l’unico interlocutore per vendita, installazione e assistenza, in italiano, e forniamo le informazioni che servono per il vostro registro e per la strategia di uscita.' },
+      { type: 'p', text: 'Questo articolo è una sintesi divulgativa e non sostituisce il parere del vostro ufficio compliance. Se volete capire come si colloca il vostro sistema documentale rispetto a DORA, [parliamone 30 minuti](/contatti?richiesta=demo&settore=finanza).' },
+    ],
+  },
+  {
     slug: 'listino-prezzi-multilingua',
     sector: 'arredo-design',
     title: 'Listino prezzi in 4 lingue: quanto costa davvero farlo a mano',
