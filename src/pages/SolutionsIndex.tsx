@@ -6,7 +6,7 @@ import { Seo } from '@/lib/seo';
 export default function SolutionsIndex() {
   return (
     <>
-      <Seo title="Soluzioni" description="Database publishing, dati variabili, conversione di flussi di stampa, sicurezza e workflow: software installato nei vostri server, assistenza in italiano." />
+      <Seo title="Soluzioni per l’automazione documentale" description="Database publishing, dati variabili, conversione di flussi di stampa, sicurezza e workflow: software installato nei vostri server, assistenza in italiano." />
       <DarkPageHeader
         eyebrow="Soluzioni"
         title="Sei soluzioni per l’intero ciclo di vita dei documenti."

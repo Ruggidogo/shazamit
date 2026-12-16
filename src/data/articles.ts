@@ -1,3 +1,4 @@
+import type { SolutionSlug } from './solutions';
 /** Articoli del sito. Ogni blocco è un paragrafo, un sottotitolo o un elenco; i link sono [testo](url). */
 export type Block =
   | { type: 'p'; text: string }
@@ -9,6 +10,8 @@ export type Article = {
   sector: 'arredo-design' | 'banche-assicurazioni' | 'sicurezza' | 'documentale';
   /** Etichetta mostrata quando l'articolo non appartiene a un settore. */
   label?: string;
+  /** Soluzione di riferimento: l'articolo compare nella sua pagina. */
+  solution: SolutionSlug;
   title: string;
   seoTitle: string;
   description: string;
@@ -20,6 +23,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: 'gestione-documentale-on-premise',
+    solution: 'workflow-output-management',
     sector: 'documentale',
     label: 'Gestione documentale',
     title: 'Gestione documentale on premise: quando conviene tenere i documenti in casa',
@@ -46,6 +50,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'ciclo-passivo-approvazione-fatture',
+    solution: 'workflow-output-management',
     sector: 'documentale',
     label: 'Gestione documentale',
     title: 'Ciclo passivo: approvare le fatture e abbinarle agli ordini senza rincorrere nessuno',
@@ -70,6 +75,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'dematerializzazione-documenti-aziendali',
+    solution: 'workflow-output-management',
     sector: 'documentale',
     label: 'Gestione documentale',
     title: 'Dematerializzazione dei documenti: da dove partire in un’azienda',
@@ -94,6 +100,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'modulistica-digitale-aziendale',
+    solution: 'workflow-output-management',
     sector: 'documentale',
     label: 'Gestione documentale',
     title: 'Modulistica digitale: moduli aziendali con firma e approvazione automatica',
@@ -117,6 +124,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'stampa-anticontraffazione-documenti',
+    solution: 'sicurezza-documenti',
     sector: 'sicurezza',
     label: 'Sicurezza documenti',
     title: 'Stampa anticontraffazione: come proteggere certificati e documenti con le stampanti che avete già',
@@ -146,11 +154,12 @@ export const articles: Article[] = [
   },
   {
     slug: 'convertire-afp-in-pdf',
+    solution: 'conversione-pdf',
     sector: 'banche-assicurazioni',
     title: 'Convertire AFP in PDF: cosa serve davvero quando i file sono migliaia',
     seoTitle: 'Convertire AFP in PDF: guida per banche e aziende',
     description:
-      'I file AFP nascono da mainframe e AS/400 e non si aprono come un PDF. Perché la conversione non è banale e cosa controllare quando i documenti sono migliaia al giorno.',
+      'I file AFP nascono da mainframe e AS/400 e non si aprono come un PDF. Perché convertirli non è banale e cosa controllare quando sono migliaia al giorno.',
     date: '2026-12-09',
     readingMinutes: 5,
     body: [
@@ -177,11 +186,12 @@ export const articles: Article[] = [
   },
   {
     slug: 'dora-documenti-clienti',
+    solution: 'documenti-dati-variabili',
     sector: 'banche-assicurazioni',
     title: 'DORA e documenti ai clienti: cosa cambia per chi produce estratti conto e polizze',
     seoTitle: 'DORA e documenti ai clienti: cosa cambia',
     description:
-      'Dal 17 gennaio 2025 DORA si applica a banche, assicurazioni e gestori. Anche i sistemi che producono estratti conto e polizze sono servizi ICT: cosa chiedere al fornitore.',
+      'DORA si applica a banche, assicurazioni e gestori. Anche i sistemi che producono estratti conto e polizze sono servizi ICT: cosa chiedere al fornitore.',
     date: '2026-12-09',
     readingMinutes: 5,
     body: [
@@ -208,6 +218,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'listino-prezzi-multilingua',
+    solution: 'database-publishing',
     sector: 'arredo-design',
     title: 'Listino prezzi in 4 lingue: quanto costa davvero farlo a mano',
     seoTitle: 'Listino prezzi in 4 lingue: quanto costa farlo a mano',
@@ -241,3 +252,6 @@ export const articles: Article[] = [
 ];
 
 export const articleBySlug = (slug?: string) => articles.find((a) => a.slug === slug);
+
+export const articlesFor = (pred: (a: Article) => boolean, exclude?: string) =>
+  articles.filter((a) => a.slug !== exclude && pred(a)).sort((x, y) => y.date.localeCompare(x.date));

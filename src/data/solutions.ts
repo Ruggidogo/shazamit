@@ -34,7 +34,7 @@ export const solutions: Solution[] = [
     short: 'Sicurezza documenti',
     title: 'Sicurezza e antifalsificazione dei documenti',
     tagline:
-      'Proteggi i dati sensibili e impedisci falsificazioni, alterazioni e copie non autorizzate dei documenti che emetti, su carta comune e con le stampanti che hai già.',
+      'Proteggi i dati sensibili e impedisci falsificazioni, alterazioni e copie non autorizzate dei documenti, su carta comune e con le stampanti che hai già.',
     why: {
       title: 'Le frodi documentali colpiscono i dati personalizzati.',
       paragraphs: [

@@ -21,7 +21,7 @@ const roles = [
 export default function Company() {
   return (
     <>
-      <Seo title="Azienda" description="Shazam I.T. di Forlì porta in Italia dal 1993 software per i documenti aziendali: vende, installa e assiste direttamente i clienti, in italiano." />
+      <Seo title="Chi siamo: software per i documenti dal 1993" description="Shazam I.T. di Forlì porta in Italia dal 1993 software per i documenti aziendali: vende, installa e assiste direttamente i clienti, in italiano." />
       <PageHeader
         eyebrow="Azienda"
         title={`Dal ${company.since}, un punto di riferimento per i documenti aziendali.`}

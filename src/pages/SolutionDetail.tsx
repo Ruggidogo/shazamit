@@ -11,6 +11,8 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
 import { Seo } from '@/lib/seo';
+import { articlesFor } from '@/data/articles';
+import { RelatedArticles } from '@/components/sections/RelatedArticles';
 import NotFound from './NotFound';
 
 export default function SolutionDetail() {
@@ -189,6 +191,8 @@ export default function SolutionDetail() {
           </div>
         </section>
       )}
+
+      <RelatedArticles items={articlesFor((a) => a.solution === s.slug)} title="Per approfondire" className="bg-surface" />
 
       <nav aria-label="Soluzione successiva" className="border-t bg-surface">
         <Link to={`/soluzioni/${next.slug}`} className="group container-site flex cursor-pointer items-center justify-between gap-6 py-12">

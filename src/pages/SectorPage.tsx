@@ -12,6 +12,8 @@ import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
 import { DataToDocument } from '@/components/sections/DataToDocument';
 import { company } from '@/data/site';
 import { Seo } from '@/lib/seo';
+import { articlesFor } from '@/data/articles';
+import { RelatedArticles } from '@/components/sections/RelatedArticles';
 import NotFound from './NotFound';
 
 export default function SectorPage() {
@@ -189,6 +191,8 @@ export default function SectorPage() {
           </RevealGroup>
         </div>
       </section>
+
+      <RelatedArticles items={articlesFor((a) => a.sector === s.slug)} title="Guide per il vostro settore" />
 
       {/* Offerta */}
       <section aria-labelledby="offerta-title" className="on-ink section-y relative overflow-hidden bg-ink">

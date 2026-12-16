@@ -2,7 +2,8 @@ import { Fragment, type ReactNode } from 'react';
 import { Head } from 'vite-react-ssg';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { articleBySlug, type Block } from '@/data/articles';
+import { articleBySlug, articlesFor, type Block } from '@/data/articles';
+import { RelatedArticles } from '@/components/sections/RelatedArticles';
 import { sectorBySlug } from '@/data/sectors';
 import { company } from '@/data/site';
 import { ButtonLink } from '@/components/ui/Button';
@@ -108,6 +109,10 @@ export default function ArticleDetail() {
           </div>
         </div>
       </article>
+      <RelatedArticles
+        items={articlesFor((x) => x.solution === a.solution || x.sector === a.sector, a.slug).slice(0, 3)}
+        title="Altri articoli sul tema"
+      />
       <FinalCta />
     </>
   );

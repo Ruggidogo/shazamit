@@ -103,7 +103,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contatti" description="Prenotate 30 minuti con Shazam I.T.: analizziamo un vostro catalogo, listino o flusso di stampa e vi mostriamo come automatizzarlo. Forlì, +39 0543 1900811." />
+      <Seo title="Contatti: prenotate una demo di 30 minuti" description="Prenotate 30 minuti con Shazam I.T.: analizziamo un vostro catalogo, listino o flusso di stampa e vi mostriamo come automatizzarlo. Forlì, +39 0543 1900811." />
       <PageHeader
         eyebrow="Contatti"
         title="Parliamo dei vostri documenti."
