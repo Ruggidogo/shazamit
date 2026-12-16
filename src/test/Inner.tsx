@@ -43,18 +43,34 @@ export function Chips({ id, title, items }: { id: string; title: string; items: 
   );
 }
 
-/* ---------------------------------------------------------------- Problemi: schede numerate */
-export function Pains({ id, label, title, items }: { id: string; label: string; title: string; items: Step[] }) {
+/* ---------------------------------------------------------------- Bottone verso pagina interna, email o telefono */
+function Go({ to, children }: { to: string; children: ReactNode }) {
+  if (/^(mailto:|tel:|https?:)/.test(to)) {
+    return (
+      <a href={to} className="ol-btn red">
+        {children}
+        <span className="ol-arrow" aria-hidden="true"><ArrowRight size={20} /></span>
+      </a>
+    );
+  }
+  return <Btn to={to}>{children}</Btn>;
+}
+
+/* ---------------------------------------------------------------- Schede (numerate o no) sotto un titolo */
+export function Pains({ id, anchor, label, title, lead, cta, items, plain, white }: {
+  id: string; anchor?: string; label?: string; title: string; lead?: string; cta?: { to: string; text: string }; items: Step[]; plain?: boolean; white?: boolean;
+}) {
   return (
     <Scene>
-      <section className="ol-sec ol-gray" aria-labelledby={id}>
+      <section id={anchor} className={white ? 'ol-sec' : 'ol-sec ol-gray'} aria-labelledby={id}>
         <div className="ol-wrap">
-          <Head label={label} title={title} id={id} />
-          <ol className="pg-tiles">
+          <Head label={label} title={title} id={id} lead={lead} />
+          {cta && <div className="pg-gap"><Go to={cta.to}>{cta.text}</Go></div>}
+          <ol className={`pg-tiles${items.length === 2 ? ' two' : ''}`}>
             {items.map((p, i) => (
               <li key={p.title}>
                 <Reveal className="sz-tile pg-tile">
-                  <span className="pg-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  {!plain && <span className="pg-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
                 </Reveal>
@@ -65,6 +81,85 @@ export function Pains({ id, label, title, items }: { id: string; label: string; 
       </section>
     </Scene>
   );
+}
+
+/* ---------------------------------------------------------------- Fascia blu notte con punti */
+export function PointsBand({ id, label, title, items }: { id: string; label: string; title: string; items: Step[] }) {
+  return (
+    <Scene>
+      <section className="ol-sec pg-tight" aria-labelledby={id}>
+        <div className="ol-wrap">
+          <div className="sz-cta">
+            <Reveal>
+              <Label onInk>{label}</Label>
+              <h2 id={id}>{title}</h2>
+            </Reveal>
+            <ul className="sz-next">
+              {items.map((x, i) => (
+                <li key={x.title}><span aria-hidden="true">{i + 1}</span><div><h3 className="pg-point">{x.title}</h3><p>{x.text}</p></div></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </Scene>
+  );
+}
+
+/* ---------------------------------------------------------------- Riquadro azzurro con invito */
+export function Callout({ id, anchor, label, title, text, cta }: { id: string; anchor?: string; label: string; title: string; text: string; cta: { to: string; text: string } }) {
+  return (
+    <Scene>
+      <section id={anchor} className="ol-sec" aria-labelledby={id}>
+        <div className="ol-wrap">
+          <Reveal className="pg-callout">
+            <div>
+              <Label>{label}</Label>
+              <h2 id={id} className="ol-h2 sm">{title}</h2>
+              <p className="ol-lead pg-lead">{text}</p>
+            </div>
+            <Go to={cta.to}>{cta.text}</Go>
+          </Reveal>
+        </div>
+      </section>
+    </Scene>
+  );
+}
+
+/* ---------------------------------------------------------------- Area di prodotto con i suoi software */
+export function ProductArea({ anchor, n, title, text, to, items, gray }: { anchor: string; n: string; title: string; text: string; to: string; items: Product[]; gray?: boolean }) {
+  return (
+    <section id={anchor} className={gray ? 'ol-sec ol-gray' : 'ol-sec'} aria-labelledby={`${anchor}-title`}>
+      <div className="ol-wrap pg-area">
+        <Reveal>
+          <Label>{n}</Label>
+          <h2 id={`${anchor}-title`} className="ol-h2 sm">{title}</h2>
+          <p className="ol-lead pg-lead">{text}</p>
+          <div className="pg-gap"><More to={to}>Scopri la soluzione</More></div>
+        </Reveal>
+        <ul className="pg-list">
+          {items.map((p) => (
+            <li key={p.name}>
+              <Reveal className="sz-tile pg-prod">
+                <article id={productSlug(p.name)}>
+                  <h3>{p.name}</h3>
+                  <p>{p.description}</p>
+                  <div className="pg-row">
+                    <Btn to={`/contatti?richiesta=prodotto&prodotto=${encodeURIComponent(p.name)}`} kind="line" small>Richiedi informazioni</Btn>
+                  </div>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Numero in grande su fondo blu notte (solo dati già pubblicati). */
+export function BigFigure({ fig, unit }: { fig: string; unit: string }) {
+  return <div className="pg-figure"><span>{fig}</span><small>{unit}</small></div>;
 }
 
 /* ---------------------------------------------------------------- Testo a sinistra, grafica a destra */
@@ -227,10 +322,10 @@ export function ProductCards({ id, label, title, items }: { id: string; label: s
 }
 
 /* ---------------------------------------------------------------- Casi: schede con il numero in grande */
-export function CaseCards({ id, label, title, note, cases, children }: { id: string; label?: string; title: string; note?: string; cases: CaseStudy[]; children?: ReactNode }) {
+export function CaseCards({ id, anchor, gray, label, title, note, cases, children }: { id: string; anchor?: string; gray?: boolean; label?: string; title: string; note?: string; cases: CaseStudy[]; children?: ReactNode }) {
   return (
     <Scene>
-      <section className="ol-sec" aria-labelledby={id}>
+      <section id={anchor} className={gray ? 'ol-sec ol-gray' : 'ol-sec'} aria-labelledby={id}>
         <div className="ol-wrap">
           <div className="sz-headrow">
             <Head label={label} title={title} id={id} />
@@ -372,5 +467,102 @@ export function NextLink({ aria, label, title, to }: { aria: string; label: stri
         </Link>
       </div>
     </nav>
+  );
+}
+
+/* ---------------------------------------------------------------- Scheda di un caso */
+export function CaseFigure({ slug }: { slug: string }) {
+  const pick = PICKS.find((x) => x.slug === slug);
+  if (!pick) return null;
+  return (
+    <div className="pg-figure" aria-hidden="true">
+      <span>{pick.fig}</span>
+      <small>{pick.unit}</small>
+    </div>
+  );
+}
+
+export function CaseBody({ c }: { c: CaseStudy }) {
+  return (
+    <>
+      <section className="ol-sec pg-tight">
+        <div className="ol-wrap pg-case">
+          <Reveal>
+            <h2 className="ol-h2 sm">Il contesto</h2>
+            <div className="pg-text"><p>{c.intro}</p></div>
+          </Reveal>
+          <Reveal className="pg-side">
+            <dl>
+              <div><dt>Settore</dt><dd>{c.sector}</dd></div>
+              <div><dt>Soluzione</dt><dd>{c.solution}</dd></div>
+            </dl>
+            <p>Vuoi un risultato simile? Concordiamo un webinar, una demo o un Try-and-Buy.</p>
+            <Btn to={`/contatti?richiesta=demo&prodotto=${encodeURIComponent(c.solution)}`}>Richiedi una demo</Btn>
+          </Reveal>
+        </div>
+      </section>
+      <Scene>
+        <section className="ol-sec ol-gray">
+          <div className="ol-wrap">
+            <Reveal><h2 className="ol-h2 sm">Le sfide</h2></Reveal>
+            <ol className="pg-tiles">
+              {c.challenges.map((ch, i) => (
+                <li key={ch.title}>
+                  <Reveal className="sz-tile pg-tile">
+                    <span className="pg-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{ch.title}</h3>
+                    <p>{ch.text}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </Scene>
+      <Scene>
+        <section className="ol-sec">
+          <div className={`ol-wrap pg-split${c.quote ? '' : ' solo'}`}>
+            <Reveal>
+              <h2 className="ol-h2 sm">Il risultato</h2>
+              <div className="pg-text"><p>{c.outcome}</p></div>
+            </Reveal>
+            {c.quote && (
+              <Reveal className="pg-quote">
+                <figure>
+                  <blockquote>“{c.quote.text}”</blockquote>
+                  <figcaption>{c.quote.author}</figcaption>
+                </figure>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      </Scene>
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------- Elenco completo degli articoli */
+export function PostGrid({ items }: { items: Article[] }) {
+  const cat = (a: Article) => sectors.find((s) => s.slug === a.sector)?.nav ?? a.label ?? 'Guide';
+  return (
+    <section className="ol-sec pg-tight" aria-label="Elenco articoli">
+      <div className="ol-wrap">
+        <ul className="ol-posts pg-posts">
+          {items.map((a, k) => (
+            <li key={a.slug}>
+              <Reveal>
+                <Link to={`/articoli/${a.slug}`} className="ol-post">
+                  <span className="thumb"><PostArt k={k % 3} /></span>
+                  <span className="ol-cat">{cat(a)}</span>
+                  <h2 className="pg-post-h">{a.title}</h2>
+                  <p>{a.description}</p>
+                  <span className="ol-more">Leggi l’articolo <span className="ol-dot" aria-hidden="true"><ArrowRight size={16} /></span></span>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

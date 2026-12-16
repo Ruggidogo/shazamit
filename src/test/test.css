@@ -802,3 +802,32 @@
 .pg-next .go { width: 56px; height: 56px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; flex: none; transition: background 0.3s, color 0.3s, transform 0.4s var(--ease); }
 .pg-next a:hover .go { background: var(--red); color: #fff; transform: rotate(-45deg); }
 .pg .pg-step { font: inherit; letter-spacing: 0; line-height: inherit; margin: 0; }
+
+/* ---- Casi e articoli */
+.pg-figure { color: #fff; padding: 20px 12px 24px; text-align: center; }
+.pg-figure span { display: block; font-family: 'Newsreader Variable', Georgia, serif; font-weight: 500; font-size: clamp(84px, 9vw, 136px); line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
+.pg-figure small { display: block; margin-top: 10px; font-size: 19px; color: #9fd0e3; }
+.pg-case { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 960px) { .pg-case { grid-template-columns: 1.5fr 1fr; gap: 72px; } }
+.pg-side { background: var(--sky); border-radius: 28px; padding: 28px; }
+.pg-side dl { display: grid; gap: 16px; margin: 0; }
+.pg-side dt { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+.pg-side dd { margin: 4px 0 0; font-size: 18px; font-weight: 500; }
+.pg-side p { margin: 22px 0 22px; padding-top: 22px; border-top: 1px solid var(--sky-2); color: #33474f; }
+.pg-quote { background: var(--ink); color: #fff; border-radius: 32px; padding: 36px 32px; }
+.pg-quote figure { margin: 0; }
+.pg-quote blockquote { margin: 0; font-family: 'Newsreader Variable', Georgia, serif; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; }
+.pg-quote figcaption { margin-top: 18px; color: #9fd0e3; font-size: 15.5px; }
+.pg .pg-post-h { font-family: 'Public Sans', Arial, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
+
+/* ---- Azienda e prodotti */
+@media (min-width: 900px) { .pg .pg-tiles.two { grid-template-columns: 1fr 1fr; } }
+.pg .pg-point { font-family: 'Public Sans', Arial, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0; line-height: 1.3; color: #fff; }
+.pg-callout { background: var(--sky); border-radius: 36px; padding: 36px 28px; display: grid; gap: 28px; align-items: end; }
+@media (min-width: 960px) { .pg-callout { grid-template-columns: 1fr auto; padding: 56px 64px; } }
+.pg-area { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 1024px) { .pg-area { grid-template-columns: 1fr 1.4fr; gap: 72px; } }
+.pg-area > * { min-width: 0; }
+.pg .pg-list { display: grid; gap: 14px; }
+.pg-list .pg-prod h3 { font-size: 26px; }
+.pg-list .pg-row { padding-top: 20px; }

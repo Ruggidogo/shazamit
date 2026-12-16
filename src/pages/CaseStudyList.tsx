@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { caseAreas, caseStudies } from '@/data/site';
 import { PageHeader } from '@/components/PageHeader';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
+import { CaseCards, Page } from '@/test/Inner';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Seo } from '@/lib/seo';
 
@@ -28,34 +27,11 @@ export default function CaseStudyList() {
         </nav>
       </PageHeader>
 
-      {caseAreas.map((a, i) => (
-        <section key={a.id} id={a.id} aria-labelledby={`${a.id}-title`} className={i % 2 === 0 ? 'section-y bg-surface' : 'section-y bg-canvas'}>
-          <div className="container-site">
-            <Reveal>
-              <h2 id={`${a.id}-title`} className="text-h2 text-fg">{a.label}</h2>
-            </Reveal>
-            <RevealGroup as="ul" className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {caseStudies.filter((c) => c.area === a.id).map((c) => (
-                <RevealItem as="li" key={c.slug}>
-                  <Link
-                    to={`/case-study/${c.slug}`}
-                    className="group flex h-full cursor-pointer flex-col justify-between gap-8 glow-card rounded-xl border bg-surface p-6 hover:border-border-strong lg:p-8"
-                  >
-                    <div>
-                      <p className="eyebrow text-accent">{c.client === 'Caso SecureDocs' ? c.sector : c.client}</p>
-                      <h3 className="mt-4 text-h4 text-fg">{c.title}</h3>
-                      <p className="mt-4 text-fg-muted">{c.result}.</p>
-                    </div>
-                    <span className="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 group-hover:underline">
-                      Leggi il case study <ArrowRight size={16} aria-hidden="true" />
-                    </span>
-                  </Link>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
-      ))}
+      <Page>
+        {caseAreas.map((a, i) => (
+          <CaseCards key={a.id} id={`${a.id}-title`} anchor={a.id} gray={i % 2 === 1} title={a.label} cases={caseStudies.filter((c) => c.area === a.id)} />
+        ))}
+      </Page>
       <FinalCta />
     </>
   );

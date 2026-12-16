@@ -1,9 +1,7 @@
-import { areas, products, productSlug } from '@/data/site';
+import { areas, products } from '@/data/site';
 import { solutionByArea } from '@/data/solutions';
-import { TextLink } from '@/components/ui/TextLink';
 import { PageHeader } from '@/components/PageHeader';
-import { ButtonLink } from '@/components/ui/Button';
-import { RevealGroup, RevealItem, Reveal } from '@/components/ui/Reveal';
+import { Page, ProductArea } from '@/test/Inner';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Seo } from '@/lib/seo';
 import { Link } from 'react-router-dom';
@@ -30,35 +28,20 @@ export default function Products() {
         </nav>
       </PageHeader>
 
-      {areas.map((a, i) => (
-        <section key={a.id} id={a.id} aria-labelledby={`${a.id}-title`} className={i % 2 === 0 ? 'section-y bg-surface' : 'section-y bg-canvas'}>
-          <div className="container-site grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4">
-              <p className="eyebrow text-accent">{String(i + 1).padStart(2, '0')}</p>
-              <h2 id={`${a.id}-title`} className="mt-4 text-h3 text-fg">{a.title}</h2>
-              <p className="mt-4 text-fg-muted">{a.description}</p>
-              <TextLink to={`/soluzioni/${solutionByArea(a.id).slug}`} className="mt-2">Scopri la soluzione</TextLink>
-            </Reveal>
-            <RevealGroup as="ul" className="border-t lg:col-span-7 lg:col-start-6">
-              {products.filter((p) => p.area === a.id).map((p) => (
-                <RevealItem as="li" key={p.name} className="border-b py-6">
-                  <article id={productSlug(p.name)} className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-start">
-                    <div className="md:col-span-8">
-                      <h3 className="text-h4 text-fg">{p.name}</h3>
-                      <p className="mt-2 text-fg-muted">{p.description}</p>
-                    </div>
-                    <div className="md:col-span-4 md:flex md:justify-end">
-                      <ButtonLink to={`/contatti?richiesta=prodotto&prodotto=${encodeURIComponent(p.name)}`} variant="secondary" className="w-full md:w-auto">
-                        Richiedi informazioni
-                      </ButtonLink>
-                    </div>
-                  </article>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
-      ))}
+      <Page>
+        {areas.map((a, i) => (
+          <ProductArea
+            key={a.id}
+            anchor={a.id}
+            n={String(i + 1).padStart(2, '0')}
+            title={a.title}
+            text={a.description}
+            to={`/soluzioni/${solutionByArea(a.id).slug}`}
+            items={products.filter((p) => p.area === a.id)}
+            gray={i % 2 === 1}
+          />
+        ))}
+      </Page>
       <FinalCta />
     </>
   );
