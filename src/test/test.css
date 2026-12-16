@@ -678,3 +678,36 @@
 .sz-scene.sz-in .sz-band, .sz-scene.sz-in .sz-cta { animation: sz-grow 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @keyframes sz-grow { from { transform: scale(0.94); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sz-rv, .sz-scene, .sz-rv > *, .sz-band, .sz-cta { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* ================================================================== Pagine interne: lo stesso linguaggio della home */
+.sz-site { background: #fff; }
+/* Fasce blu notte arrotondate, come in home */
+.sz-site :is(section, header).bg-ink { margin-left: 10px; margin-right: 10px; border-radius: 28px; background: radial-gradient(80% 90% at 100% 0%, #10556f, #0b3b50 60%, #082c3c); }
+@media (min-width: 768px) { .sz-site :is(section, header).bg-ink { margin-left: 20px; margin-right: 20px; border-radius: 36px; } }
+.sz-site .page-hero { margin-top: 10px; padding-top: 124px; }
+@media (min-width: 1024px) { .sz-site .page-hero { margin-top: 12px; padding-top: 172px; padding-bottom: 104px; } }
+.sz-site .section-y { padding-top: 72px; padding-bottom: 72px; }
+@media (min-width: 1024px) { .sz-site .section-y { padding-top: 112px; padding-bottom: 112px; } }
+/* Titoli alla misura della home */
+.sz-site .text-h1 { font-size: clamp(40px, 5.2vw, 72px); line-height: 1.03; }
+.sz-site .text-h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; }
+/* Etichette: quadratino rosso e maiuscoletto blu */
+.sz-site .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; line-height: 1.5; }
+.sz-site .eyebrow::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 2px; background: #c92e27; margin-right: 10px; vertical-align: 0.08em; }
+.sz-site .eyebrow.text-accent { color: #136c8d; }
+/* Bottoni a pillola con freccia nel cerchio */
+.btn-pill { font-weight: 600; min-height: 52px; transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.btn-has-arrow { padding: 5px 5px 5px 24px; gap: 14px; border-color: transparent; box-shadow: 0 8px 20px -8px rgba(201, 46, 39, 0.6); }
+.btn-has-arrow:hover { border-color: transparent; }
+.btn-arrow { display: inline-flex; flex: none; width: 42px; height: 42px; border-radius: 50%; background: #a3221c; align-items: center; justify-content: center; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.btn-has-arrow:hover .btn-arrow { transform: translateX(3px) rotate(-45deg); }
+/* Link con freccia nel pallino rosso */
+.sz-site .text-link { color: #10222b; font-weight: 600; gap: 12px; text-decoration: none; }
+.sz-site .on-ink .text-link { color: #fff; }
+.link-dot { display: inline-flex; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #c92e27; color: #fff; align-items: center; justify-content: center; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.text-link:hover .link-dot { transform: translateX(4px); }
+/* Angoli più morbidi sulle schede */
+.sz-site .rounded-md { border-radius: 20px; }
+.sz-site .rounded-lg { border-radius: 28px; }
+.sz-site .rounded-xl { border-radius: 36px; }
+@media (prefers-reduced-motion: reduce) { .btn-arrow, .link-dot { transition: none; } }

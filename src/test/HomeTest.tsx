@@ -885,14 +885,8 @@ function Questions() {
 }
 
 /* ------------------------------------------------------------------ Chiusura e piede */
-function End() {
-  const groups = [
-    { label: 'Settori', links: sectors.map((s) => ({ t: s.nav, to: `/settori/${s.slug}` })) },
-    { label: 'Soluzioni', links: [...solutions.map((s) => ({ t: s.short, to: `/soluzioni/${s.slug}` })), { t: 'Tutti i prodotti', to: '/prodotti' }] },
-    { label: 'Azienda', links: [{ t: 'Chi siamo', to: '/azienda' }, { t: 'Case study', to: '/case-study' }, { t: 'Articoli', to: '/articoli' }, { t: 'Contatti', to: '/contatti' }] },
-  ];
+export function EndCta() {
   return (
-    <>
       <section className="ol-sec" aria-labelledby="fine-title">
         <div className="ol-wrap">
           <div className="sz-cta">
@@ -917,6 +911,26 @@ function End() {
           </div>
         </div>
       </section>
+  );
+}
+
+/** Chiusura per le pagine interne: stessa fascia della home, con le sue variabili di stile. */
+export function SiteCta() {
+  return (
+    <div className="ol sz">
+      <Scene><EndCta /></Scene>
+    </div>
+  );
+}
+
+export function TestFooter() {
+  const groups = [
+    { label: 'Settori', links: sectors.map((s) => ({ t: s.nav, to: `/settori/${s.slug}` })) },
+    { label: 'Soluzioni', links: [...solutions.map((s) => ({ t: s.short, to: `/soluzioni/${s.slug}` })), { t: 'Tutti i prodotti', to: '/prodotti' }] },
+    { label: 'Azienda', links: [{ t: 'Chi siamo', to: '/azienda' }, { t: 'Case study', to: '/case-study' }, { t: 'Articoli', to: '/articoli' }, { t: 'Contatti', to: '/contatti' }] },
+  ];
+  return (
+    <div className="ol sz">
       <footer className="sz-foot">
         <div className="ol-wrap">
           <div className="ol-foot-grid">
@@ -953,7 +967,7 @@ function End() {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
 
@@ -1006,7 +1020,7 @@ export default function HomeTest() {
       <Scene><Why /></Scene>
       <Scene><Posts /></Scene>
       <Scene><Questions /></Scene>
-      <Scene><End /></Scene>
+      <Scene><EndCta /></Scene>
     </div>
   );
 }

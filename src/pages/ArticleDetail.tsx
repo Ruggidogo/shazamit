@@ -8,7 +8,6 @@ import { sectorBySlug } from '@/data/sectors';
 import { company } from '@/data/site';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
-import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { Seo, SITE_URL } from '@/lib/seo';
 import NotFound from './NotFound';
@@ -75,8 +74,7 @@ export default function ArticleDetail() {
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Head>
       <article>
-        <header className="on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
-          <AnimatedGridPattern />
+        <header className="page-hero on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
           <Reveal className="container-site relative">
             <Link to="/articoli" className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border-on-ink px-4 font-medium text-on-ink transition-colors hover:border-accent-on-ink hover:text-accent-on-ink">
               <ArrowLeft size={16} aria-hidden="true" /> Articoli

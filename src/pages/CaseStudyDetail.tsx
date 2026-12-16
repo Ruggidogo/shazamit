@@ -4,8 +4,6 @@ import { caseAreas, caseStudies } from '@/data/site';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { FinalCta } from '@/components/sections/FinalCta';
-import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
-import { TextScramble } from '@/components/ui/text-scramble';
 import { Seo } from '@/lib/seo';
 import NotFound from './NotFound';
 
@@ -23,18 +21,15 @@ export default function CaseStudyDetail() {
     <>
       <Seo title={c.client === 'Caso SecureDocs' || `${c.title} · ${c.client}`.length > 65 ? c.title : `${c.title} · ${c.client}`} description={`${c.result}. ${c.intro}`.slice(0, 155).replace(/\s+\S*$/, '') + '…'} />
       <article>
-        <header className="on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
-          <div aria-hidden="true" className="hero-halo pointer-events-none absolute inset-0" />
-          <AnimatedGridPattern />
+        <header className="page-hero on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
           <Reveal className="container-site relative">
             <Link to={`/case-study#${c.area}`} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border-on-ink px-4 font-medium text-on-ink transition-colors hover:border-accent-on-ink hover:text-accent-on-ink">
               <ArrowLeft size={16} aria-hidden="true" /> {area.label}
             </Link>
-            <p className="eyebrow mt-8 flex items-center gap-3 text-accent-on-ink">
-              <span className="chip-pulse h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <TextScramble>{label}</TextScramble>
+            <p className="eyebrow mt-8 text-accent-on-ink">
+              {label}
             </p>
-            <h1 className="caret mt-4 max-w-prose text-h1 text-on-ink">{c.title}</h1>
+            <h1 className="mt-4 max-w-prose text-h1 text-on-ink">{c.title}</h1>
             <p className="mt-6 max-w-prose text-lead text-on-ink-subtle">{c.result}.</p>
           </Reveal>
         </header>

@@ -3,7 +3,6 @@ import { ArrowRight } from 'lucide-react';
 import { articles } from '@/data/articles';
 import { sectorBySlug } from '@/data/sectors';
 import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
 import { Seo } from '@/lib/seo';
 
 export default function ArticleList() {
@@ -11,8 +10,7 @@ export default function ArticleList() {
   return (
     <>
       <Seo title="Articoli e guide sull’automazione documentale" description="Guide pratiche su cataloghi e listini automatici, documenti ai clienti, conversione AFP, gestione documentale e stampa anticontraffazione." />
-      <header className="on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
-        <AnimatedGridPattern />
+      <header className="page-hero on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
         <Reveal className="container-site relative">
           <p className="eyebrow text-accent-on-ink">Articoli</p>
           <h1 className="mt-4 max-w-prose text-h1 text-on-ink">Guide pratiche sui documenti che si fanno da soli.</h1>

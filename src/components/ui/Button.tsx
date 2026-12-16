@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 /** §9 Bottoni: radius-sm, padding 12/24, DM Sans 500 16px, hover = cambio colore 200ms */
 const base =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border px-6 py-3 font-sans text-body font-medium transition-colors';
+  'btn-pill inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border px-6 py-3 font-sans text-body font-medium transition-colors';
 
 const variants = {
   primary: 'border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover',
@@ -25,8 +26,21 @@ type Props = {
 
 const isExternal = (to: string) => /^(https?:|mailto:|tel:)/.test(to);
 
-export function ButtonLink({ to, variant = 'primary', children, className }: Props) {
-  const cls = cn(base, variants[variant], className);
+const withArrow = (v: ButtonVariant) => v === 'primary' || v === 'accent' || v === 'onInk';
+
+export function ButtonLink({ to, variant = 'primary', children: label, className }: Props) {
+  const arrow = withArrow(variant);
+  const cls = cn(base, variants[variant], arrow && 'btn-has-arrow', className);
+  const children = arrow ? (
+    <>
+      {label}
+      <span className="btn-arrow" aria-hidden="true">
+        <ArrowRight size={20} />
+      </span>
+    </>
+  ) : (
+    label
+  );
   if (to.startsWith('#')) {
     // Ancora nella stessa pagina: scorrimento diretto, indipendente dal tipo di router.
     return (

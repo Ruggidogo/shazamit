@@ -1,8 +1,8 @@
 /** §10.1 Motion tokens (MASTER.md) */
-export const EASE = [0.22, 1, 0.36, 1] as const;
-export const DURATION = 0.7;
-export const STAGGER = 0.08;
-export const OFFSET_Y = 16;
+export const EASE = [0.16, 1, 0.3, 1] as const;
+export const DURATION = 1;
+export const STAGGER = 0.09;
+export const OFFSET_Y = 40;
 
 /** §10.2–10.3 Motion ambientale (v2) */
 export const AMBIENT = 4;
