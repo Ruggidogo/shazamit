@@ -9,7 +9,8 @@ import { OrganizationSchema } from '@/lib/seo';
 import { solutions } from '@/data/solutions';
 import { caseStudies } from '@/data/site';
 import { sectors } from '@/data/sectors';
-import Home from '@/pages/Home';
+import Home from '@/test/HomeTest';
+import { TestHeader } from '@/test/HomeTest';
 import Products from '@/pages/Products';
 import CaseStudyList from '@/pages/CaseStudyList';
 import CaseStudyDetail from '@/pages/CaseStudyDetail';
@@ -118,6 +119,8 @@ function PageTransition() {
 }
 
 function Layout() {
+  // TEST DI LAYOUT: in home la testata e il piede sono quelli della pagina di prova
+  const isHome = useLocation().pathname === '/';
   return (
     <>
       <OrganizationSchema />
@@ -129,11 +132,11 @@ function Layout() {
       </a>
       <ScrollManager />
       <GlowTracker />
-      <Header />
+      {isHome ? <TestHeader /> : <Header />}
       <main id="contenuto" tabIndex={-1} className="relative z-10 bg-canvas">
         <PageTransition />
       </main>
-      <Footer />
+      {!isHome && <Footer />}
       {/* Statistiche Vercel: senza cookie, nessun banner di consenso necessario */}
       <Analytics />
     </>

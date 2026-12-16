@@ -10,7 +10,7 @@ import { TextLink } from '../ui/TextLink';
  * Risposte solo da fatti verificati (design-system/CONTENUTI.md e schede di settore).
  * Le stesse domande escono come dati strutturati FAQPage per Google.
  */
-const FAQS = [
+export const FAQS = [
   {
     q: 'I nostri dati escono dall’azienda?',
     a: 'No. Il software si installa nei vostri server e i dati restano dove sono oggi. Per Paris, se lo preferite, esiste anche la versione cloud.',
