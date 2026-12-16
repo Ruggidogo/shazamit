@@ -21,9 +21,9 @@ import { Seo } from '@/lib/seo';
 import './test.css';
 
 const LOGO = `${import.meta.env.BASE_URL}brand/logo-shazam.png`;
-const DEMO = '/contatti?richiesta=demo';
+export const DEMO = '/contatti?richiesta=demo';
 
-function Btn({ to, children, kind = 'red', small }: { to: string; children: ReactNode; kind?: 'red' | 'line' | 'white'; small?: boolean }) {
+export function Btn({ to, children, kind = 'red', small }: { to: string; children: ReactNode; kind?: 'red' | 'line' | 'white'; small?: boolean }) {
   return (
     <Link to={to} className={`ol-btn ${kind}${small ? ' sm' : ''}`}>
       {children}
@@ -36,7 +36,7 @@ function Btn({ to, children, kind = 'red', small }: { to: string; children: Reac
   );
 }
 
-function More({ to, children }: { to: string; children: ReactNode }) {
+export function More({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link to={to} className="ol-more">
       {children}
@@ -95,7 +95,7 @@ const CLIENTI = [
 ];
 
 
-function RoleArt({ i }: { i: number }) {
+export function RoleArt({ i }: { i: number }) {
   const paper = { fill: '#fff', stroke: '#0b3b50', strokeWidth: 0 };
   if (i === 0)
     return (
@@ -149,10 +149,10 @@ function RoleArt({ i }: { i: number }) {
 }
 
 
-const IN = [['ERP', Server], ['AS/400', Server], ['Database', Database], ['PIM', Layers], ['Excel', FileSpreadsheet], ['Host e mainframe', Server], ['Word e RTF', FileText], ['Flussi AFP', FileOutput]] as const;
-const OUT = [['PDF per la tipografia', FileText], ['PDF per il web', Globe], ['InDesign', Layers], ['HTML', Code2], ['PCL', Printer], ['PostScript', Printer], ['Stampa di produzione', Printer], ['Archivio', Database]] as const;
+export const IN = [['ERP', Server], ['AS/400', Server], ['Database', Database], ['PIM', Layers], ['Excel', FileSpreadsheet], ['Host e mainframe', Server], ['Word e RTF', FileText], ['Flussi AFP', FileOutput]] as const;
+export const OUT = [['PDF per la tipografia', FileText], ['PDF per il web', Globe], ['InDesign', Layers], ['HTML', Code2], ['PCL', Printer], ['PostScript', Printer], ['Stampa di produzione', Printer], ['Archivio', Database]] as const;
 
-function Row({ items, rev, red }: { items: readonly (readonly [string, typeof Server])[]; rev?: boolean; red?: boolean }) {
+export function Row({ items, rev, red }: { items: readonly (readonly [string, typeof Server])[]; rev?: boolean; red?: boolean }) {
   const list = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined}>
       {[...items, ...items].map(([l, I], i) => (
@@ -168,7 +168,7 @@ function Row({ items, rev, red }: { items: readonly (readonly [string, typeof Se
 }
 
 
-function PostArt({ k }: { k: number }) {
+export function PostArt({ k }: { k: number }) {
   if (k === 0)
     return (
       <svg viewBox="0 0 300 150" aria-hidden="true">
@@ -240,7 +240,7 @@ function Posts() {
 
 /* ================================================================== Seconda versione: struttura nostra */
 
-function Label({ children, onInk }: { children: ReactNode; onInk?: boolean }) {
+export function Label({ children, onInk }: { children: ReactNode; onInk?: boolean }) {
   return <span className={`sz-label${onInk ? ' ink' : ''}`}>{children}</span>;
 }
 
@@ -525,11 +525,11 @@ const STEPS = [
   { t: 'Da lì ogni modifica rigenera i documenti', p: 'Cambiate un dato dove nasce: cataloghi, listini e comunicazioni che lo usano si ricompongono, in ogni lingua.' },
 ];
 
-function PaneMap({ on }: { on: boolean }) {
+export function PaneMap({ on, rows = MAP }: { on: boolean; rows?: readonly (readonly string[])[] }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!on) { setN(0); return; }
-    const id = window.setInterval(() => setN((x) => (x >= MAP.length ? x : x + 1)), 380);
+    const id = window.setInterval(() => setN((x) => (x >= rows.length ? x : x + 1)), 380);
     return () => window.clearInterval(id);
   }, [on]);
   return (
@@ -538,7 +538,7 @@ function PaneMap({ on }: { on: boolean }) {
       <table>
         <thead><tr><th>Campo del gestionale</th><th>Campo del modello</th><th>Stato</th></tr></thead>
         <tbody>
-          {MAP.map(([a, b], i) => (
+          {rows.map(([a, b], i) => (
             <tr key={a} className={i < n ? 'ok' : ''}>
               <td><code>{a}</code></td>
               <td><span className="ol-sel">{i < n ? b : 'Seleziona campo'}<ChevronsRight size={12} /></span></td>
@@ -551,7 +551,7 @@ function PaneMap({ on }: { on: boolean }) {
   );
 }
 
-function PaneTemplate({ on }: { on: boolean }) {
+export function PaneTemplate({ on }: { on: boolean }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!on) { setN(0); return; }
@@ -584,7 +584,7 @@ function PaneTemplate({ on }: { on: boolean }) {
   );
 }
 
-function PaneChange({ on }: { on: boolean }) {
+export function PaneChange({ on }: { on: boolean }) {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(reduce ? 6 : 0);
   useEffect(() => {
@@ -667,7 +667,7 @@ function How() {
 }
 
 /* ------------------------------------------------------------------ I due settori */
-function StatementMini() {
+export function StatementMini() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const reduce = useReducedMotion();
@@ -817,7 +817,7 @@ function Solutions() {
 }
 
 /* ------------------------------------------------------------------ Casi */
-const PICKS = [
+export const PICKS = [
   { slug: 'aswo', fig: '1.000', unit: 'pagine in 30 minuti' },
   { slug: 'facq', fig: '95%', unit: 'generato in automatico' },
   { slug: 'philips-massive', fig: '20+', unit: 'lingue, stesso modello' },
@@ -996,12 +996,12 @@ function useEnter<T extends HTMLElement>(margin = '0px 0px -14% 0px') {
   return ref;
 }
 
-function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useEnter<HTMLDivElement>();
   return <div ref={ref} className={`sz-rv${className ? ` ${className}` : ''}`}>{children}</div>;
 }
 
-function Scene({ children }: { children: ReactNode }) {
+export function Scene({ children }: { children: ReactNode }) {
   const ref = useEnter<HTMLDivElement>('0px 0px -8% 0px');
   return <div ref={ref} className="sz-scene">{children}</div>;
 }

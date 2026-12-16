@@ -1,18 +1,14 @@
 import { Link, useParams } from 'react-router-dom';
-import * as Tabs from '@radix-ui/react-tabs';
-import { ArrowLeft, ArrowRight, Check, Minus } from 'lucide-react';
-import { caseStudies, products, productSlug } from '@/data/site';
+import { ArrowLeft } from 'lucide-react';
+import { caseStudies, products } from '@/data/site';
 import { solutions, solutionBySlug } from '@/data/solutions';
 import { DarkPageHeader } from '@/components/DarkPageHeader';
 import { SolutionPanel } from '@/components/sections/Solutions';
-import { FlowDiagram } from '@/components/FlowDiagram';
 import { FinalCta } from '@/components/sections/FinalCta';
 import { ButtonLink } from '@/components/ui/Button';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
 import { Seo } from '@/lib/seo';
 import { articlesFor } from '@/data/articles';
-import { RelatedArticles } from '@/components/sections/RelatedArticles';
+import { Caps, CaseCards, Contrast, NextLink, Page, PostCards, ProductCards, Split, Steps } from '@/test/Inner';
 import NotFound from './NotFound';
 
 export default function SolutionDetail() {
@@ -49,160 +45,16 @@ export default function SolutionDetail() {
         </div>
       </DarkPageHeader>
 
-      {/* Perché */}
-      <section aria-labelledby="perche-title" className="section-y bg-surface">
-        <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-5">
-            <p className="eyebrow text-accent">Perché serve</p>
-            <h2 id="perche-title" className="mt-4 text-h2 text-fg">{s.why.title}</h2>
-          </Reveal>
-          <Reveal className="flex flex-col gap-6 text-body-lg text-secondary lg:col-span-7">
-            {s.why.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </Reveal>
-        </div>
-
-        {s.contrast && (
-          <Reveal className="container-site mt-16">
-            <Tabs.Root defaultValue="with">
-              <Tabs.List aria-label="Confronto" className="flex w-full rounded-sm border border-border-strong bg-canvas p-1 md:inline-flex md:w-auto">
-                {(['without', 'with'] as const).map((k, i) => (
-                  <Tabs.Trigger
-                    key={k}
-                    value={k}
-                    className="flex-1 cursor-pointer rounded-sm px-4 py-3 font-medium text-secondary md:flex-none md:px-6 transition-colors hover:text-fg data-active:bg-ink data-active:text-on-ink"
-                  >
-                    {s.contrast!.labels[i]}
-                  </Tabs.Trigger>
-                ))}
-              </Tabs.List>
-              {(['without', 'with'] as const).map((k) => (
-                <Tabs.Content key={k} value={k} className="mt-6">
-                  <RevealGroup as="ul" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {s.contrast![k].map((item) => (
-                      <RevealItem
-                        as="li"
-                        key={item}
-                        className={k === 'with' ? 'flex items-start gap-4 rounded-md bg-ink p-6 text-on-ink' : 'flex items-start gap-4 rounded-md border bg-canvas p-6 text-secondary'}
-                      >
-                        {k === 'with' ? (
-                          <Check size={20} aria-hidden="true" className="mt-1 shrink-0 text-accent-on-ink" />
-                        ) : (
-                          <Minus size={20} aria-hidden="true" className="mt-1 shrink-0 text-danger" />
-                        )}
-                        <span>{item}</span>
-                      </RevealItem>
-                    ))}
-                  </RevealGroup>
-                </Tabs.Content>
-              ))}
-            </Tabs.Root>
-          </Reveal>
-        )}
-      </section>
-
-      {/* Come funziona */}
-      <section aria-labelledby="come-title" className="on-ink section-y relative overflow-hidden bg-ink">
-        <AnimatedGridPattern />
-        <div className="container-site relative">
-          <Reveal>
-            <p className="eyebrow text-accent-on-ink">Come funziona</p>
-            <h2 id="come-title" className="mt-4 max-w-prose text-h2 text-on-ink">Dal dato al documento, in quattro passaggi.</h2>
-          </Reveal>
-          <div className="mt-12 lg:mt-16">
-            <FlowDiagram steps={s.flow} />
-          </div>
-        </div>
-      </section>
-
-      {/* Cosa puoi fare */}
-      <section aria-labelledby="cosa-title" className="section-y bg-canvas">
-        <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-4">
-            <p className="eyebrow text-accent">Cosa permette di fare</p>
-            <h2 id="cosa-title" className="mt-4 text-h2 text-fg">Funzionalità principali</h2>
-          </Reveal>
-          <RevealGroup as="ul" className="grid grid-cols-1 border-t md:grid-cols-2 lg:col-span-8">
-            {s.capabilities.map((c, i) => (
-              <RevealItem as="li" key={c} className="flex gap-4 border-b py-6 md:pr-8">
-                <span className="font-display text-h4 text-accent" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-body-lg text-fg">{c}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Prodotti */}
-      <section aria-labelledby="prodotti-title" className="section-y border-t bg-surface">
-        <div className="container-site">
-          <Reveal>
-            <p className="eyebrow text-accent">Prodotti</p>
-            <h2 id="prodotti-title" className="mt-4 text-h2 text-fg">Il software della soluzione</h2>
-          </Reveal>
-          <RevealGroup as="ul" className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {prods.map((p) => (
-              <RevealItem as="li" key={p.name}>
-                <article className="flex h-full flex-col justify-between gap-6 glow-card rounded-xl border bg-surface p-6 hover:border-border-strong lg:p-8">
-                  <div>
-                    <h3 className="text-h3 text-fg">{p.name}</h3>
-                    <p className="mt-4 text-fg-muted">{p.description}</p>
-                  </div>
-                  <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
-                    <ButtonLink to={`/contatti?richiesta=prodotto&prodotto=${encodeURIComponent(p.name)}`} variant="secondary">
-                      Richiedi informazioni
-                    </ButtonLink>
-                    <Link to={`/prodotti#${productSlug(p.name)}`} className="inline-flex cursor-pointer items-center gap-2 py-3 font-medium text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline">
-                      Nel catalogo <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </section>
-
-      {/* Case study */}
-      {cases.length > 0 && (
-        <section aria-labelledby="casi-title" className="section-y border-t bg-canvas">
-          <div className="container-site">
-            <Reveal>
-              <p className="eyebrow text-accent">Case study</p>
-              <h2 id="casi-title" className="mt-4 text-h2 text-fg">Chi la usa già</h2>
-            </Reveal>
-            <RevealGroup as="ul" className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {cases.map((c) => (
-                <RevealItem as="li" key={c.slug}>
-                  <Link to={`/case-study/${c.slug}`} className="group flex h-full cursor-pointer flex-col justify-between gap-8 glow-card rounded-xl border bg-surface p-6 hover:border-border-strong">
-                    <div>
-                      <p className="eyebrow text-accent">{c.client === 'Caso SecureDocs' ? c.sector : c.client}</p>
-                      <h3 className="mt-4 text-h4 text-fg">{c.title}</h3>
-                      <p className="mt-4 text-fg-muted">{c.result}.</p>
-                    </div>
-                    <span className="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 group-hover:underline">
-                      Leggi il case study <ArrowRight size={16} aria-hidden="true" />
-                    </span>
-                  </Link>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
-      )}
-
-      <RelatedArticles items={articlesFor((a) => a.solution === s.slug)} title="Per approfondire" className="bg-surface" />
-
-      <nav aria-label="Soluzione successiva" className="border-t bg-surface">
-        <Link to={`/soluzioni/${next.slug}`} className="group container-site flex cursor-pointer items-center justify-between gap-6 py-12">
-          <span>
-            <span className="eyebrow block text-fg-muted">Soluzione successiva · {next.number}</span>
-            <span className="mt-2 block font-display text-h3 text-fg transition-colors group-hover:text-accent">{next.title}</span>
-          </span>
-          <ArrowRight size={24} aria-hidden="true" className="shrink-0 text-accent" />
-        </Link>
-      </nav>
+      <Page>
+        <Split id="perche-title" label="Perché serve" title={s.why.title} paragraphs={s.why.paragraphs} />
+        {s.contrast && <Contrast labels={s.contrast.labels} without={s.contrast.without} withs={s.contrast.with} />}
+        <Steps id="come-title" label="Come funziona" title="Dal dato al documento, in quattro passaggi." steps={s.flow} cta={{ to: demo, text: 'Richiedi una demo' }} />
+        <Caps id="cosa-title" label="Cosa permette di fare" title="Funzionalità principali" items={s.capabilities} />
+        <ProductCards id="prodotti-title" label="Prodotti" title="Il software della soluzione" items={prods} />
+        {cases.length > 0 && <CaseCards id="casi-title" label="Case study" title="Chi la usa già" cases={cases} />}
+        <PostCards items={articlesFor((a) => a.solution === s.slug)} title="Per approfondire" />
+        <NextLink aria="Soluzione successiva" label={`Soluzione successiva · ${next.number}`} title={next.title} to={`/soluzioni/${next.slug}`} />
+      </Page>
       <FinalCta />
     </>
   );

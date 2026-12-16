@@ -21,7 +21,7 @@ export default function CaseStudyDetail() {
     <>
       <Seo title={c.client === 'Caso SecureDocs' || `${c.title} · ${c.client}`.length > 65 ? c.title : `${c.title} · ${c.client}`} description={`${c.result}. ${c.intro}`.slice(0, 155).replace(/\s+\S*$/, '') + '…'} />
       <article>
-        <header className="page-hero on-ink relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
+        <header className="page-hero relative overflow-hidden bg-ink pb-16 pt-16 lg:pb-24 lg:pt-24">
           <Reveal className="container-site relative">
             <Link to={`/case-study#${c.area}`} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border-on-ink px-4 font-medium text-on-ink transition-colors hover:border-accent-on-ink hover:text-accent-on-ink">
               <ArrowLeft size={16} aria-hidden="true" /> {area.label}
