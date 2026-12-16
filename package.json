@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check:tokens": "node scripts/check-tokens.mjs",
     "audit": "node scripts/audit.cjs",
-    "build:preview": "vite build --mode preview"
+    "build:preview": "vite build --mode preview",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",
