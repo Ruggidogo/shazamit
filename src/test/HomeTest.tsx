@@ -69,26 +69,6 @@ const MAP = [
 ];
 
 
-function Count({ to, prefix = '', suffix = '' }: { to: number; prefix?: string; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
-  const [v, setV] = useState(to);
-  useEffect(() => {
-    if (!inView || reduce) return;
-    let raf = 0;
-    const t0 = performance.now();
-    const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / 1400);
-      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) raf = requestAnimationFrame(step);
-    };
-    setV(0);
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduce, to]);
-  return <span ref={ref}>{prefix}{v.toLocaleString('it-IT')}{suffix}</span>;
-}
 
 
 function ChairArt({ wood }: { wood: string }) {
@@ -228,9 +208,9 @@ function PostArt({ k }: { k: number }) {
 }
 
 function Posts() {
-  // I tre più recenti, uno per ambito
-  const seen = new Set<string>();
-  const list = [...articles].sort((a, b) => b.date.localeCompare(a.date)).filter((a) => (seen.has(a.sector) ? false : (seen.add(a.sector), true))).slice(0, 3);
+  // Il più recente di ciascun ambito: arredo, banche e assicurazioni, gestione documentale
+  const byDate = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+  const list = (['arredo-design', 'banche-assicurazioni', 'documentale'] as const).map((k) => byDate.find((a) => a.sector === k)).filter((a): a is (typeof articles)[number] => !!a);
   const cat = (a: (typeof articles)[number]) => a.label ?? sectors.find((s) => s.slug === a.sector)?.nav ?? 'Guide';
   return (
     <section className="ol-sec" style={{ paddingTop: 0 }} aria-labelledby="articoli-title">
@@ -298,7 +278,7 @@ export function TestHeader() {
           </nav>
           <span className="sz-bar-end">
             <a className="ol-link" href={company.phoneHref}><Phone size={15} aria-hidden="true" /> {company.phone}</a>
-            <Btn to={DEMO} small>Prenota 30 minuti</Btn>
+            <Btn to={DEMO} small>Prova gratuita</Btn>
             <button type="button" className="ol-menu-btn" aria-expanded={open} aria-label={open ? 'Chiudi il menu' : 'Apri il menu'} onClick={() => setOpen((v) => !v)}>
               {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
@@ -310,7 +290,7 @@ export function TestHeader() {
           {nav.map((n) => (
             <Link key={n.to} to={n.to}>{n.label}</Link>
           ))}
-          <Link to={DEMO}>Prenota 30 minuti</Link>
+          <Link to={DEMO}>Prova gratuita</Link>
         </nav>
       )}
     </header>
@@ -393,8 +373,9 @@ function Hero() {
     <section className="sz-hero" aria-labelledby="hero-title">
       <div className="ol-wrap sz-hero-grid">
         <div>
-          <Label>Automazione documentale · Forlì, dal {company.since}</Label>
+          <Label>Shazam I.T. · Forlì, dal {company.since}</Label>
           <h1 id="hero-title" className="sz-h1">
+            <span className="sz-h1-kw">Automazione documentale<span className="sz-sr">: </span></span>
             Il dato cambia, il documento si aggiorna{' '}
             <span className="sz-mark">
               da solo
@@ -405,7 +386,7 @@ function Hero() {
             Cataloghi e listini per l’arredo, estratti conto e comunicazioni per banche e assicurazioni, generati dai dati del vostro gestionale. Il software resta nei vostri server.
           </p>
           <div className="ol-cta-row" style={{ justifyContent: 'flex-start' }}>
-            <Btn to={DEMO}>Prenota 30 minuti</Btn>
+            <Btn to={DEMO}>Prova gratuita su un vostro documento</Btn>
             <Btn to="#come-funziona" kind="line">Guardate come funziona</Btn>
           </div>
           <ul className="sz-checks">
@@ -505,7 +486,7 @@ function BeforeAfter() {
         <div className="sz-headrow">
           <Reveal>
             <Label>Il problema</Label>
-            <h2 id="ba-title" className="ol-h2">Oggi lo fate a mano. Domani lo fa il dato.</h2>
+            <h2 id="ba-title" className="ol-h2">Cataloghi, listini ed estratti conto: oggi a mano, domani dai dati</h2>
           </Reveal>
           <div className="sz-seg" role="group" aria-label="Settore">
             {([['arredo', 'Arredo e design', Armchair], ['banche', 'Banche e assicurazioni', Landmark]] as const).map(([k, l, I]) => (
@@ -617,7 +598,7 @@ function PaneChange({ on }: { on: boolean }) {
     <div className="sz-change">
       <div className="ol-prod">
         <ChairArt wood={changed ? '#6b4a2f' : '#b8875a'} />
-        <h3>Poltrona Lido</h3>
+        <p className="ol-prod-name">Poltrona Lido</p>
         <dl>
           <dt>Finitura</dt><dd><span className={`ol-val${step === 2 ? ' hot' : ''}`}>{changed ? 'Noce' : 'Rovere'}</span></dd>
           <dt>Prezzo</dt><dd><span className={`ol-val${step === 2 ? ' hot' : ''}`}>{changed ? '€ 489,00' : '€ 459,00'}</span></dd>
@@ -660,7 +641,7 @@ function How() {
         <div>
           <Reveal>
             <Label>Come funziona</Label>
-            <h2 id="how-title" className="ol-h2">Tre passaggi, poi i documenti si rifanno da soli</h2>
+            <h2 id="how-title" className="ol-h2">Come funziona l’automazione documentale, in tre passaggi</h2>
           </Reveal>
           <ol className="ol-acc sz-steps">
             {STEPS.map((r, i) => (
@@ -680,36 +661,6 @@ function How() {
           <div className={on === 0 ? 'on' : ''}><PaneMap on={on === 0 && inView} /></div>
           <div className={on === 1 ? 'on' : ''}><PaneTemplate on={on === 1 && inView} /></div>
           <div className={on === 2 ? 'on' : ''}><PaneChange on={on === 2 && inView} /></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ Numeri dei progetti */
-function Numbers() {
-  const stats = [
-    { n: <><Count to={95} /><small>%</small></>, t: 'di un catalogo da 550 pagine generato in automatico, per la stampa e per il web.', who: 'Facq', to: '/case-study/facq' },
-    { n: <><Count to={30} /><small> min</small></>, t: 'per generare 1.000 pagine con oltre 30.000 articoli. Se ne occupa una sola persona.', who: 'ASWO', to: '/case-study/aswo' },
-    { n: <><Count to={20} /><small>+ lingue</small></>, t: 'per i documenti di marketing, prodotti su richiesta dagli stessi modelli.', who: 'Massive (Philips)', to: '/case-study/philips-massive' },
-  ];
-  return (
-    <section className="ol-sec" style={{ paddingBottom: 0 }} aria-labelledby="num-title">
-      <div className="ol-wrap">
-        <div className="sz-band">
-          <Reveal>
-            <Label onInk>Risultati</Label>
-            <h2 id="num-title" className="ol-h2 sm">Misurati sui progetti, non promessi</h2>
-          </Reveal>
-          <div className="sz-nums">
-            {stats.map((s) => (
-              <Reveal key={s.who}>
-                <p className="big">{s.n}</p>
-                <p>{s.t}</p>
-                <Link to={s.to}>Caso {s.who} <ArrowRight size={15} aria-hidden="true" /></Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </div>
     </section>
@@ -826,6 +777,46 @@ function Why() {
   );
 }
 
+/* ------------------------------------------------------------------ Soluzioni */
+const SOL: Record<string, string> = {
+  'database-publishing': 'Cataloghi, listini e schede prodotto impaginati in automatico a partire dai dati.',
+  'pim-dam': 'Dati e immagini di prodotto in un unico punto, collegati a cataloghi e sito.',
+  'documenti-dati-variabili': 'Estratti conto, comunicazioni e lettere personalizzati per ogni destinatario.',
+  'conversione-pdf': 'Flussi di stampa AFP, PCL e PostScript convertiti in PDF e negli altri formati.',
+  'workflow-output-management': 'Approvazione, stampa di produzione e archiviazione dei documenti sotto controllo.',
+  'sicurezza-documenti': 'Documenti protetti da falsificazioni e copie, su carta comune.',
+};
+
+function Solutions() {
+  const list = Object.keys(SOL).map((k) => solutions.find((x) => x.slug === k)).filter((x): x is (typeof solutions)[number] => !!x);
+  return (
+    <section className="ol-sec" style={{ paddingTop: 0 }} aria-labelledby="sol-title">
+      <div className="ol-wrap">
+        <div className="sz-band">
+          <div className="sz-headrow">
+            <Reveal>
+              <Label onInk>Soluzioni</Label>
+              <h2 id="sol-title" className="ol-h2 sm">Sei soluzioni di automazione documentale</h2>
+            </Reveal>
+            <Btn to="/soluzioni" kind="white" small>Tutte le soluzioni</Btn>
+          </div>
+          <ul className="sz-sols">
+            {list.map((x) => (
+              <li key={x.slug}>
+                <Link to={`/soluzioni/${x.slug}`}>
+                  <h3>{x.title}</h3>
+                  <p>{SOL[x.slug]}</p>
+                  <span className="go" aria-hidden="true"><ArrowRight size={18} /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------ Casi */
 const PICKS = [
   { slug: 'aswo', fig: '1.000', unit: 'pagine in 30 minuti' },
@@ -841,8 +832,8 @@ function Cases() {
       <div className="ol-wrap">
         <div className="sz-headrow">
           <Reveal>
-            <Label>Casi</Label>
-            <h2 id="casi-title" className="ol-h2">Cosa è successo a chi lo usa</h2>
+            <Label>Risultati misurati sui progetti</Label>
+            <h2 id="casi-title" className="ol-h2">Casi di successo: cataloghi e listini generati dai dati</h2>
           </Reveal>
           <Btn to="/case-study" kind="line">Tutti i casi</Btn>
         </div>
@@ -911,7 +902,7 @@ function End() {
               <h2 id="fine-title">Mezz’ora su un vostro documento reale</h2>
               <p className="ol-lead">Portate un catalogo, un listino o una comunicazione ai clienti. Vi diciamo quanto se ne può automatizzare.</p>
               <div className="ol-cta-row" style={{ justifyContent: 'flex-start' }}>
-                <Btn to={DEMO}>Prenota 30 minuti</Btn>
+                <Btn to={DEMO}>Prova gratuita su un vostro documento</Btn>
                 <a className="sz-call" href={company.phoneHref}><Phone size={18} aria-hidden="true" /> {company.phone}</a>
               </div>
             </Reveal>
@@ -940,12 +931,12 @@ function End() {
             </div>
             {groups.map((g) => (
               <div key={g.label}>
-                <h2>{g.label}</h2>
+                <p className="sz-foot-h">{g.label}</p>
                 <ul>{g.links.map((l) => <li key={l.t}><Link to={l.to}>{l.t}</Link></li>)}</ul>
               </div>
             ))}
             <div>
-              <h2>Contatti</h2>
+              <p className="sz-foot-h">Contatti</p>
               <ul>
                 <li><a href={company.mapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={17} aria-hidden="true" />{company.address}, {company.city}</a></li>
                 <li><a href={company.phoneHref}><Phone size={17} aria-hidden="true" />{company.phone}</a></li>
@@ -975,10 +966,10 @@ export default function HomeTest() {
       <Hero />
       <BeforeAfter />
       <How />
-      <Numbers />
-      <Sectors />
-      <Why />
       <Cases />
+      <Sectors />
+      <Solutions />
+      <Why />
       <Posts />
       <Questions />
       <End />

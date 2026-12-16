@@ -243,7 +243,7 @@
 @media (min-width: 760px) { .ol-change { grid-template-columns: 320px 1fr; gap: 40px; text-align: left; } }
 .ol-prod { position: relative; background: #fff; border-radius: 26px; padding: 18px; box-shadow: 0 0 0 1px var(--line), 0 0 70px 6px rgba(47, 163, 201, 0.35); text-align: left; max-width: 320px; margin: 0 auto; width: 100%; }
 .ol-prod svg { width: 100%; height: auto; display: block; }
-.ol-prod h3 { font-size: 21px; letter-spacing: -0.02em; margin-top: 4px; }
+.ol-prod h3, .ol-prod .ol-prod-name { font-family: 'Newsreader Variable', Georgia, serif; font-weight: 500; color: var(--text); line-height: 1.2; font-size: 21px; letter-spacing: -0.02em; margin-top: 4px; }
 .ol-prod dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 15px; }
 .ol-prod dt { color: var(--muted); }
 .ol-prod dd { margin: 0; font-weight: 600; }
@@ -634,10 +634,27 @@
 .sz-next p { color: #c6dce6; font-size: 15.5px; margin-top: 2px; }
 .sz-foot { border-top: 1px solid var(--line); padding: 56px 0 28px; }
 .sz-foot img { height: 40px; width: auto; }
-.sz-foot h2 { font-family: 'Public Sans', Arial, sans-serif; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+.sz-foot h2, .sz-foot .sz-foot-h { font-family: 'Public Sans', Arial, sans-serif; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
 .sz-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .sz-foot li a { display: inline-flex; gap: 8px; align-items: flex-start; padding: 6px 0; color: #33474f; }
 .sz-foot li a:hover { color: var(--blue); }
 .sz-foot li svg { flex: none; margin-top: 3px; }
 .sz-foot .about { color: #33474f; margin-top: 16px; max-width: 22em; }
 @media (prefers-reduced-motion: reduce) { .sz-mark path { animation: none; stroke-dashoffset: 0; } .sz-slot.full { animation: none; } }
+
+/* ---- Fascia soluzioni, nomi non titolo */
+.sz-sols { display: grid; gap: 12px; margin-top: 40px; }
+@media (min-width: 720px) { .sz-sols { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .sz-sols { grid-template-columns: repeat(3, 1fr); } }
+.sz-sols a { position: relative; display: block; height: 100%; padding: 24px 64px 24px 24px; border-radius: 20px; border: 1px solid #23566c; background: rgba(255, 255, 255, 0.04); transition: background 0.3s, border-color 0.3s, transform 0.4s var(--ease); }
+.sz-sols a:hover { background: rgba(255, 255, 255, 0.1); border-color: #7fc4e0; transform: translateY(-3px); }
+.sz-sols h3 { color: #fff; font-size: 20px; line-height: 1.25; }
+.sz-sols p { color: #c6dce6; font-size: 15.5px; margin-top: 8px; }
+.sz-sols .go { position: absolute; right: 18px; top: 22px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; display: flex; align-items: center; justify-content: center; transition: background 0.3s, transform 0.4s var(--ease); }
+.sz-sols a:hover .go { background: var(--red); transform: rotate(-45deg); }
+
+.sz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sz-h1-kw { display: block; font-size: 0.42em; line-height: 1.2; letter-spacing: -0.01em; color: var(--blue); margin-bottom: 0.35em; }
+.sz-headrow > .ol-btn { align-self: flex-start; }
+@media (max-width: 480px) { .sz .ol-cta-row .ol-btn.red { font-size: 15px; padding-left: 16px; gap: 8px; max-width: 100%; } }
+@media (max-width: 400px) { .sz .ol-cta-row .ol-btn.red .ol-arrow { display: none; } .sz .ol-cta-row .ol-btn.red { padding-right: 16px; } }
