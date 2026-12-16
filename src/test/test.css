@@ -659,19 +659,5 @@
 @media (max-width: 480px) { .sz .ol-cta-row .ol-btn.red { font-size: 15px; padding-left: 16px; gap: 8px; max-width: 100%; } }
 @media (max-width: 400px) { .sz .ol-cta-row .ol-btn.red .ol-arrow { display: none; } .sz .ol-cta-row .ol-btn.red { padding-right: 16px; } }
 
-/* ---- Il filo del dato */
-.ol.sz { position: relative; }
-.sz-thread { position: absolute; z-index: 5; left: max(9px, calc((100% - 1304px) / 2 - 24px)); width: 0; pointer-events: none; --tip: 0px; --k: 0; }
-.sz-thread-line, .sz-thread-fill { position: absolute; left: -1px; top: 0; width: 2px; height: 100%; border-radius: 2px; }
-.sz-thread-line { background: repeating-linear-gradient(180deg, #c9d9e0 0 4px, transparent 4px 10px); opacity: 0.8; }
-.sz-thread-fill { background: var(--blue); transform-origin: top; transform: scaleY(var(--k)); will-change: transform; }
-.sz-thread-tip { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); transform: translateY(var(--tip)); will-change: transform; box-shadow: 0 0 0 5px rgba(201, 46, 39, 0.16), 0 0 22px 4px rgba(201, 46, 39, 0.45); }
-.sz-thread-tip::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgba(201, 46, 39, 0.5); animation: sz-ping 2s var(--ease) infinite; }
-@keyframes sz-ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
-.sz-node { position: absolute; left: -5px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #fff; border: 2px solid #c9d9e0; transition: background 0.4s, border-color 0.4s, transform 0.5s var(--ease), box-shadow 0.5s; }
-.sz-node.on { background: var(--blue); border-color: var(--blue); transform: scale(1.25); box-shadow: 0 0 0 5px rgba(19, 108, 141, 0.14); }
-.sz-node::after { content: ''; position: absolute; left: 100%; top: 50%; height: 2px; width: 0; margin-top: -1px; background: var(--blue); transition: width 0.6s var(--ease) 0.1s; }
-@media (min-width: 1400px) { .sz-node.on::after { width: 18px; } }
-.sz-label.lit::before { animation: sz-lit 0.9s var(--ease) 1; }
-@keyframes sz-lit { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 46, 39, 0.5); } 50% { transform: scale(1.9); } 100% { transform: scale(1); box-shadow: 0 0 0 12px rgba(201, 46, 39, 0); } }
-@media (prefers-reduced-motion: reduce) { .sz-thread-tip::after, .sz-label.lit::before { animation: none; } }
+/* ---- Cambi di sezione */
+.sz-scene { will-change: transform; }

@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Head } from 'vite-react-ssg';
-import { useInView, useReducedMotion, motion } from 'motion/react';
+import { useInView, useReducedMotion, useScroll, useTransform, motion } from 'motion/react';
 import {
   Armchair, ArrowRight, BedDouble, Building2, Check, ChevronsRight, Code2, Database, FileSpreadsheet,
   FileText, Globe, Landmark, Languages, LampFloor, Layers, Linkedin, Mail, MapPin, Menu, Phone, Plus,
@@ -958,91 +958,42 @@ function End() {
   );
 }
 
-/* ------------------------------------------------------------------ Il filo del dato: scende con lo scorrimento */
-function Thread() {
-  const rail = useRef<HTMLDivElement>(null);
-  const [nodes, setNodes] = useState<number[]>([]);
-  useEffect(() => {
-    const el = rail.current;
-    const root = el?.parentElement;
-    if (!el || !root) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let labels: HTMLElement[] = [];
-    let tops: number[] = [];
-    let start = 0;
-    let len = 0;
-    let raf = 0;
-    const paint = () => {
-      raf = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const prog = max > 0 ? Math.min(window.scrollY / max, 1) : 1;
-      const rootTop = root.getBoundingClientRect().top + window.scrollY;
-      const tip = still ? len : Math.max(0, Math.min(window.scrollY + window.innerHeight * (0.55 + 0.4 * prog) - rootTop - start, len));
-      el.style.setProperty('--tip', `${tip}px`);
-      el.style.setProperty('--k', len ? String(tip / len) : '0');
-      const dots = el.querySelectorAll<HTMLElement>('.sz-node');
-      tops.forEach((t, i) => {
-        const on = t - start <= tip + 1;
-        dots[i]?.classList.toggle('on', on);
-        labels[i]?.classList.toggle('lit', on);
-      });
-    };
-    const measure = () => {
-      const rootTop = root.getBoundingClientRect().top;
-      labels = Array.from(root.querySelectorAll<HTMLElement>(':scope > section')).map((sec) => sec.querySelector<HTMLElement>('.sz-label')).filter((x): x is HTMLElement => !!x);
-      tops = labels.map((l) => l.getBoundingClientRect().top - rootTop + l.offsetHeight / 2);
-      const foot = root.querySelector<HTMLElement>(':scope > footer');
-      const end = foot ? foot.getBoundingClientRect().top - rootTop - 40 : root.offsetHeight;
-      start = tops[0] ?? 0;
-      len = Math.max(end - start, 0);
-      el.style.top = `${start}px`;
-      el.style.height = `${len}px`;
-      setNodes((prev) => {
-        const next = tops.map((t) => Math.round(t - start));
-        return prev.length === next.length && prev.every((v, i) => v === next[i]) ? prev : next;
-      });
-      paint();
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(root);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', measure);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-  useEffect(() => { window.dispatchEvent(new Event('scroll')); }, [nodes]);
-  return (
-    <div ref={rail} className="sz-thread" aria-hidden="true">
-      <span className="sz-thread-line" />
-      <span className="sz-thread-fill" />
-      {nodes.map((t, i) => <span key={i} className="sz-node" style={{ top: t }} />)}
-      <span className="sz-thread-tip" />
-    </div>
-  );
+/* ------------------------------------------------------------------ Cambi di sezione legati allo scorrimento */
+function Scene({ kind = 'rise', children }: { kind?: 'rise' | 'open' | 'tilt'; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'start 0.4'] });
+  const y = useTransform(p, [0, 1], [110, 0]);
+  const scale = useTransform(p, [0, 1], [0.9, 1]);
+  const opacity = useTransform(p, [0, 0.55], [0.35, 1]);
+  const clipPath = useTransform(p, [0, 1], ['inset(0% 8% 0% 8% round 64px)', 'inset(0% 0% 0% 0% round 0px)']);
+  const rotateX = useTransform(p, [0, 1], [14, 0]);
+  const tiltScale = useTransform(p, [0, 1], [0.84, 1]);
+  const style = reduce
+    ? undefined
+    : kind === 'open'
+      ? { clipPath, y }
+      : kind === 'tilt'
+        ? { rotateX, scale: tiltScale, opacity, transformPerspective: 1400, transformOrigin: '50% 0%' }
+        : { y, scale, opacity, transformOrigin: '50% 0%' };
+  return <motion.div ref={ref} className="sz-scene" style={style}>{children}</motion.div>;
 }
 
 /* ------------------------------------------------------------------ Pagina */
 export default function HomeTest() {
   return (
     <div className="ol sz">
-      <Thread />
       <Seo description="Cataloghi, listini e comunicazioni ai clienti generati in automatico dai vostri dati, con software installato nei vostri server. Shazam I.T., Forlì, dal 1993." />
       <Hero />
-      <BeforeAfter />
-      <How />
-      <Cases />
-      <Sectors />
-      <Solutions />
-      <Why />
-      <Posts />
-      <Questions />
-      <End />
+      <Scene><BeforeAfter /></Scene>
+      <Scene kind="open"><How /></Scene>
+      <Scene><Cases /></Scene>
+      <Scene><Sectors /></Scene>
+      <Scene kind="tilt"><Solutions /></Scene>
+      <Scene kind="open"><Why /></Scene>
+      <Scene><Posts /></Scene>
+      <Scene kind="open"><Questions /></Scene>
+      <Scene kind="tilt"><End /></Scene>
     </div>
   );
 }
