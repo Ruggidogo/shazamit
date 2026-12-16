@@ -659,5 +659,22 @@
 @media (max-width: 480px) { .sz .ol-cta-row .ol-btn.red { font-size: 15px; padding-left: 16px; gap: 8px; max-width: 100%; } }
 @media (max-width: 400px) { .sz .ol-cta-row .ol-btn.red .ol-arrow { display: none; } .sz .ol-cta-row .ol-btn.red { padding-right: 16px; } }
 
-/* ---- Cambi di sezione */
-.sz-scene { will-change: transform; }
+/* ---- Ingressi di sezione: a tempo, fluidi, una volta sola */
+.sz-rv.sz-wait { opacity: 0; transform: translate3d(0, 44px, 0); }
+.sz-rv.sz-in { animation: sz-rise 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards; }
+@keyframes sz-rise { from { opacity: 0; transform: translate3d(0, 44px, 0); } to { opacity: 1; transform: none; } }
+/* Titolo di sezione: etichetta, titolo e testo uno dopo l'altro */
+.sz-rv.sz-wait > .sz-label, .sz-rv.sz-wait > h2, .sz-rv.sz-wait > p { opacity: 0; }
+.sz-rv.sz-in > .sz-label, .sz-rv.sz-in > h2, .sz-rv.sz-in > p { animation: sz-rise-s 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.sz-rv.sz-in > .sz-label { animation-delay: calc(var(--d, 0ms) + 60ms); }
+.sz-rv.sz-in > h2 { animation-delay: calc(var(--d, 0ms) + 160ms); }
+.sz-rv.sz-in > p { animation-delay: calc(var(--d, 0ms) + 280ms); }
+@keyframes sz-rise-s { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
+/* Cambio di sezione: l'intera sezione sale piano; le fasce blu notte si allargano */
+.sz-scene.sz-wait { opacity: 0; transform: translate3d(0, 70px, 0); }
+.sz-scene.sz-in { animation: sz-scene 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes sz-scene { from { opacity: 0; transform: translate3d(0, 70px, 0); } to { opacity: 1; transform: none; } }
+.sz-scene.sz-wait .sz-band, .sz-scene.sz-wait .sz-cta { transform: scale(0.94); }
+.sz-scene.sz-in .sz-band, .sz-scene.sz-in .sz-cta { animation: sz-grow 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes sz-grow { from { transform: scale(0.94); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sz-rv, .sz-scene, .sz-rv > *, .sz-band, .sz-cta { animation: none !important; opacity: 1 !important; transform: none !important; } }

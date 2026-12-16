@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Head } from 'vite-react-ssg';
-import { useInView, useReducedMotion, useScroll, useTransform, motion } from 'motion/react';
+import { useInView, useReducedMotion, motion } from 'motion/react';
 import {
   Armchair, ArrowRight, BedDouble, Building2, Check, ChevronsRight, Code2, Database, FileSpreadsheet,
   FileText, Globe, Landmark, Languages, LampFloor, Layers, Linkedin, Mail, MapPin, Menu, Phone, Plus,
@@ -18,7 +18,6 @@ import { sectors } from '@/data/sectors';
 import { solutions } from '@/data/solutions';
 import { FAQS } from '@/components/sections/Faq';
 import { Seo } from '@/lib/seo';
-import { Reveal } from '@/components/ui/Reveal';
 import './test.css';
 
 const LOGO = `${import.meta.env.BASE_URL}brand/logo-shazam.png`;
@@ -958,25 +957,39 @@ function End() {
   );
 }
 
-/* ------------------------------------------------------------------ Cambi di sezione legati allo scorrimento */
-function Scene({ kind = 'rise', children }: { kind?: 'rise' | 'open' | 'tilt'; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'start 0.4'] });
-  const y = useTransform(p, [0, 1], [110, 0]);
-  const scale = useTransform(p, [0, 1], [0.9, 1]);
-  const opacity = useTransform(p, [0, 0.55], [0.35, 1]);
-  const clipPath = useTransform(p, [0, 1], ['inset(0% 8% 0% 8% round 64px)', 'inset(0% 0% 0% 0% round 0px)']);
-  const rotateX = useTransform(p, [0, 1], [14, 0]);
-  const tiltScale = useTransform(p, [0, 1], [0.84, 1]);
-  const style = reduce
-    ? undefined
-    : kind === 'open'
-      ? { clipPath, y }
-      : kind === 'tilt'
-        ? { rotateX, scale: tiltScale, opacity, transformPerspective: 1400, transformOrigin: '50% 0%' }
-        : { y, scale, opacity, transformOrigin: '50% 0%' };
-  return <motion.div ref={ref} className="sz-scene" style={style}>{children}</motion.div>;
+/* ------------------------------------------------------------------ Ingressi: a tempo, una volta sola, solo opacità e spostamento */
+function useEnter<T extends HTMLElement>(margin = '0px 0px -14% 0px') {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    // Già a schermo al caricamento: resta com'è, nessun lampo
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.86) return;
+    el.classList.add('sz-wait');
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      // Sfalsa gli elementi fratelli che entrano insieme
+      const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.classList.contains('sz-wait')) : [];
+      el.style.setProperty('--d', `${Math.min(Math.max(sibs.indexOf(el), 0), 5) * 90}ms`);
+      el.classList.add('sz-in');
+      el.classList.remove('sz-wait');
+    }, { rootMargin: margin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [margin]);
+  return ref;
+}
+
+function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useEnter<HTMLDivElement>();
+  return <div ref={ref} className={`sz-rv${className ? ` ${className}` : ''}`}>{children}</div>;
+}
+
+function Scene({ children }: { children: ReactNode }) {
+  const ref = useEnter<HTMLDivElement>('0px 0px -8% 0px');
+  return <div ref={ref} className="sz-scene">{children}</div>;
 }
 
 /* ------------------------------------------------------------------ Pagina */
@@ -986,14 +999,14 @@ export default function HomeTest() {
       <Seo description="Cataloghi, listini e comunicazioni ai clienti generati in automatico dai vostri dati, con software installato nei vostri server. Shazam I.T., Forlì, dal 1993." />
       <Hero />
       <Scene><BeforeAfter /></Scene>
-      <Scene kind="open"><How /></Scene>
+      <Scene><How /></Scene>
       <Scene><Cases /></Scene>
       <Scene><Sectors /></Scene>
-      <Scene kind="tilt"><Solutions /></Scene>
-      <Scene kind="open"><Why /></Scene>
+      <Scene><Solutions /></Scene>
+      <Scene><Why /></Scene>
       <Scene><Posts /></Scene>
-      <Scene kind="open"><Questions /></Scene>
-      <Scene kind="tilt"><End /></Scene>
+      <Scene><Questions /></Scene>
+      <Scene><End /></Scene>
     </div>
   );
 }
