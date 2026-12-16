@@ -22,6 +22,33 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'cos-e-un-pim',
+    solution: 'pim-dam',
+    sector: 'arredo-design',
+    title: 'Cos’è un PIM e quando serve davvero: dati di prodotto, cataloghi e listini',
+    seoTitle: 'Cos’è un PIM (e un DAM) e quando serve davvero',
+    description:
+      'PIM e DAM spiegati in modo semplice: cosa fanno, come si distinguono dall’ERP, quando un’azienda ne ha bisogno e come alimentano cataloghi e listini automatici.',
+    date: '2026-12-16',
+    readingMinutes: 5,
+    body: [
+      { type: 'p', text: 'Un PIM (Product Information Management) è il sistema in cui un’azienda raccoglie, completa e approva tutte le informazioni sui propri prodotti: descrizioni, misure, materiali, finiture, varianti, traduzioni, certificazioni. Da lì le informazioni partono verso il sito, i cataloghi, i listini, i marketplace e i rivenditori.' },
+      { type: 'p', text: 'Un DAM (Digital Asset Management) fa lo stesso per le risorse multimediali: foto, disegni tecnici, video, schede in PDF. I due sistemi lavorano quasi sempre insieme: il PIM sa che il tavolo esiste in tre misure e quattro finiture, il DAM conserva la foto giusta per ognuna.' },
+      { type: 'h2', text: 'PIM ed ERP: perché non basta il gestionale' },
+      { type: 'p', text: 'Il gestionale (ERP) conosce i prodotti dal punto di vista amministrativo: codice, prezzo, giacenza, costo. Non è fatto per gestire una descrizione commerciale in cinque lingue, venti foto per articolo o gli abbinamenti tra finiture. Per questo, in molte aziende, queste informazioni finiscono in fogli Excel, cartelle condivise e nella testa di qualcuno.' },
+      { type: 'p', text: 'Il PIM non sostituisce l’ERP: prende da lì codici e prezzi e aggiunge tutto il resto.' },
+      { type: 'h2', text: 'I segnali che un PIM serve' },
+      { type: 'ul', items: ['Le informazioni di prodotto stanno in più fogli Excel, e nessuno sa quale sia quello aggiornato.', 'Sito, catalogo e listino mostrano dati diversi per lo stesso articolo.', 'Introdurre un nuovo prodotto richiede settimane, perché ogni reparto deve aggiornare il proprio file.', 'Ogni nuova lingua o ogni nuovo marketplace significa ricopiare tutto da capo.', 'I rivenditori chiedono foto e schede tecniche, e ogni volta qualcuno deve cercarle.'] },
+      { type: 'p', text: 'Se ne riconoscete due o tre, il problema non è il catalogo o il sito: è che i dati di prodotto non hanno una casa.' },
+      { type: 'h2', text: 'Quando invece è troppo presto' },
+      { type: 'p', text: 'Un PIM è un progetto vero: va scelto, configurato e soprattutto riempito con dati puliti. Se i prodotti sono poche decine, cambiano raramente e il canale è uno solo, un database ben tenuto può bastare. Conviene anche partire da un obiettivo concreto, per esempio il listino multilingua o il sito, invece di voler sistemare tutto in una volta.' },
+      { type: 'h2', text: 'Dal PIM al catalogo, senza impaginare a mano' },
+      { type: 'p', text: 'Il vantaggio più visibile di un PIM arriva quando è collegato alla pubblicazione. Una volta che i dati sono in un unico punto, cataloghi e listini non si impaginano più: si generano. Si cambia un prezzo o una descrizione nel PIM e il documento si aggiorna in tutte le lingue e in tutte le versioni. Ne abbiamo parlato nell’articolo sul [listino prezzi multilingua](/articoli/listino-prezzi-multilingua).' },
+      { type: 'h2', text: 'Come lavoriamo noi' },
+      { type: 'p', text: 'Non vi chiediamo di cambiare PIM. Se ne avete già uno, o se state per sceglierne uno tra quelli diffusi sul mercato, come PimCore, colleghiamo Leaflet ai suoi dati e generiamo in automatico cataloghi, listini e schede prodotto. Se il PIM non c’è ancora, possiamo includerlo nel progetto. [Vedete la soluzione PIM e DAM](/soluzioni/pim-dam) oppure [mandateci il vostro listino](/contatti?richiesta=demo&settore=arredo): ve lo mostriamo impaginato in automatico durante la demo.' },
+    ],
+  },
+  {
     slug: 'gestione-documentale-on-premise',
     solution: 'workflow-output-management',
     sector: 'documentale',
