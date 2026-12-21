@@ -13,6 +13,7 @@ import { AnimatedGridPattern } from '@/components/ui/AnimatedGridPattern';
 import { Seo } from '@/lib/seo';
 import { articlesFor } from '@/data/articles';
 import { RelatedArticles } from '@/components/sections/RelatedArticles';
+import { Faq } from '@/components/sections/Faq';
 import NotFound from './NotFound';
 
 export default function SolutionDetail() {
@@ -192,6 +193,7 @@ export default function SolutionDetail() {
         </section>
       )}
 
+      {s.faq && <Faq items={s.faq} index="" eyebrow="Domande frequenti" title={`${s.short}: le domande più comuni.`} className="border-t bg-canvas" />}
       <RelatedArticles items={articlesFor((a) => a.solution === s.slug)} title="Per approfondire" className="bg-surface" />
 
       <nav aria-label="Soluzione successiva" className="border-t bg-surface">

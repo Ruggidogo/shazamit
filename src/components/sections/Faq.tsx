@@ -10,7 +10,9 @@ import { TextLink } from '../ui/TextLink';
  * Risposte solo da fatti verificati (design-system/CONTENUTI.md e schede di settore).
  * Le stesse domande escono come dati strutturati FAQPage per Google.
  */
-const FAQS = [
+export type FaqItem = { q: string; a: string };
+
+const FAQS: FaqItem[] = [
   {
     q: 'I nostri dati escono dall’azienda?',
     a: 'No. Il software si installa nei vostri server e i dati restano dove sono oggi. Per Paris, se lo preferite, esiste anche la versione cloud.',
@@ -45,22 +47,36 @@ const FAQS = [
   },
 ];
 
-export function Faq() {
-  const columns = [FAQS.filter((_, i) => i % 2 === 0), FAQS.filter((_, i) => i % 2 === 1)];
+type FaqProps = {
+  items?: FaqItem[];
+  index?: string;
+  eyebrow?: string;
+  title?: string;
+  className?: string;
+};
+
+export function Faq({
+  items = FAQS,
+  index = '05',
+  eyebrow = 'Domande frequenti',
+  title = 'Quello che ci chiedono alla prima telefonata.',
+  className = 'bg-surface',
+}: FaqProps = {}) {
+  const columns = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 
   return (
-    <section id="domande" aria-labelledby="domande-title" className="section-y bg-surface">
+    <section id="domande" aria-labelledby="domande-title" className={`section-y ${className}`}>
       <Head>
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
       </Head>
       <div className="container-site">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <SectionHeading id="domande-title" index="05" eyebrow="Domande frequenti" title="Quello che ci chiedono alla prima telefonata." className="lg:col-span-8" />
+          <SectionHeading id="domande-title" index={index} eyebrow={eyebrow} title={title} className="lg:col-span-8" />
           <div className="lg:col-span-4 lg:pb-2">
             <TextLink to="/contatti?richiesta=demo">La vostra domanda non c’è? Scriveteci</TextLink>
           </div>

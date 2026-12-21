@@ -24,6 +24,8 @@ export type Solution = {
   capabilities: string[];
   products: string[];
   caseSlugs: string[];
+  /** Domande frequenti mostrate in pagina e come dati strutturati FAQPage */
+  faq?: { q: string; a: string }[];
 };
 
 export const solutions: Solution[] = [
@@ -250,6 +252,32 @@ export const solutions: Solution[] = [
     ],
     products: ['Leaflet'],
     caseSlugs: ['vadigran', 'van-iperen'],
+    faq: [
+      {
+        q: 'Cosa sono PIM e DAM?',
+        a: 'Il PIM (Product Information Management) è il database unico dei dati di prodotto: codici, descrizioni, misure, varianti, prezzi e traduzioni. Il DAM (Digital Asset Management) è l’archivio centrale delle risorse multimediali: foto, disegni tecnici, video, schede e loghi. Insieme danno a sito, cataloghi, listini e marketplace la stessa fonte aggiornata.',
+      },
+      {
+        q: 'Che differenza c’è tra PIM e DAM?',
+        a: 'Il PIM gestisce le informazioni testuali e numeriche del prodotto, il DAM gestisce i file. Un catalogo li usa entrambi: dal PIM prende codice, descrizione e prezzo, dal DAM la foto giusta nella risoluzione giusta. Per questo spesso si scelgono insieme o si usa una piattaforma che li comprende tutti e due.',
+      },
+      {
+        q: 'Serve un PIM se abbiamo già l’ERP?',
+        a: 'Di solito sì. L’ERP gestisce ordini, magazzino e contabilità, ma raramente ha descrizioni commerciali, traduzioni, immagini e attributi di marketing. Il PIM prende dall’ERP i dati di base e li arricchisce per la vendita, senza sostituirlo.',
+      },
+      {
+        q: 'Quale PIM proponete?',
+        a: 'Non vendiamo un PIM nostro. Se ne avete già uno, ci colleghiamo a quello. Se non c’è ancora, possiamo includerlo nel progetto scegliendo tra soluzioni diffuse come PimCore, che comprende anche il DAM.',
+      },
+      {
+        q: 'Come si collega il PIM ai cataloghi e ai listini?',
+        a: 'Con Leaflet, collegato dal vivo ai dati del PIM: cataloghi, listini e schede prodotto si generano in automatico dai modelli, in tutte le lingue gestite. Quando un dato cambia nel PIM, basta rigenerare il documento.',
+      },
+      {
+        q: 'Da dove si comincia?',
+        a: 'Da un vostro listino o catalogo reale. In una demo gratuita ve lo mostriamo impaginato in automatico partendo dai vostri dati, poi valutiamo insieme se serve anche un PIM.',
+      },
+    ],
   },
 ];
 
