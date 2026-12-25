@@ -142,6 +142,36 @@ export const solutions: Solution[] = [
     ],
     products: ['DocForm', 'Paris', 'DesignPro Tools Plus', 'BarSTORM'],
     caseSlugs: [],
+    faq: [
+      {
+        q: 'Cos’è un documento a dati variabili?',
+        a: 'È un documento con la stessa struttura per tutti ma contenuti diversi per ogni destinatario: estratti conto, polizze, contratti, lettere, solleciti. Il sistema lo compone in automatico dai dati, con regole che decidono quali parti compaiono per ciascun cliente.',
+      },
+      {
+        q: 'Quali fornitori offrono estratti conto e polizze interattive per banche e assicurazioni?',
+        a: 'In Italia ci sono quattro tipi di fornitori: grandi piattaforme internazionali di Customer Communication Management, società di outsourcing, sviluppatori su misura e software di composizione installati presso il cliente con un integratore locale. Shazam I.T. è del quarto tipo: con Paris produce stampa, PDF e documenti interattivi dallo stesso modello.',
+      },
+      {
+        q: 'Carta, PDF e versione digitale possono uscire dallo stesso modello?',
+        a: 'Sì. Con Paris il contenuto si progetta una volta e il canale è un’impostazione di uscita: stampa di produzione, PDF per archivio e area riservata, documenti interattivi. Così il documento archiviato è identico a quello ricevuto dal cliente.',
+      },
+      {
+        q: 'Possiamo usare i flussi dati e le risorse di stampa che abbiamo già?',
+        a: 'Sì. Paris legge i dati da applicazioni transazionali, database e host, e gestisce risorse di stampa Xerox e AFP. Per i flussi AFP esistenti c’è anche iConvert, che li converte in PDF, PostScript e PCL.',
+      },
+      {
+        q: 'Paris si installa nei nostri server o è in cloud?',
+        a: 'Entrambe le cose: si installa nei vostri server, così i dati dei clienti non escono dal perimetro, oppure si usa in cloud. Si paga con licenza una tantum e canone annuo.',
+      },
+      {
+        q: 'Chi modifica i modelli quando cambia un testo?',
+        a: 'Il vostro personale, dopo una formazione, oppure noi su richiesta. L’assistenza la fa Shazam I.T. direttamente, in italiano.',
+      },
+      {
+        q: 'Possiamo provarlo prima di decidere?',
+        a: 'Sì: facciamo un test gratuito su un campione anonimizzato dei vostri documenti, per esempio un estratto conto con molti movimenti o una polizza con più garanzie.',
+      },
+    ],
   },
   {
     slug: 'conversione-pdf',
@@ -206,6 +236,32 @@ export const solutions: Solution[] = [
     ],
     products: ['DocRecord', 'Capture', 'WorkPath', 'ReadyPrint', 'SOLitrack', 'BHCS'],
     caseSlugs: [],
+    faq: [
+      {
+        q: 'Cos’è un software ECM?',
+        a: 'ECM (Enterprise Content Management) è il software con cui un’azienda acquisisce, organizza, fa circolare e archivia documenti e contenuti: fatture, ordini, contratti, moduli, email. Rispetto a un semplice archivio aggiunge workflow di approvazione, moduli elettronici e lettura automatica dei dati.',
+      },
+      {
+        q: 'Quali sono le opzioni di integrazione con gestionale, CRM e altri sistemi?',
+        a: 'DocRecord, insieme a Capture, si collega ai sistemi aziendali per ricevere e inviare documenti e dati: acquisizione da scanner, cartelle ed email, estrazione automatica dei dati dai documenti, scambio con il gestionale. Le integrazioni si definiscono nel progetto, partendo dai processi che servono davvero.',
+      },
+      {
+        q: 'DocRecord si installa nei nostri server?',
+        a: 'Sì: si installa on premise, nei vostri server, ed è in italiano. I documenti restano in azienda e l’archivio cresce sui vostri dischi senza costi di licenza aggiuntivi.',
+      },
+      {
+        q: 'Come si paga?',
+        a: 'Per utente contemporaneo, cioè per il numero massimo di persone collegate nello stesso momento, e non per modulo: archivio, workflow e moduli elettronici sono compresi. Aggiungere un nuovo processo non aggiunge costi di licenza.',
+      },
+      {
+        q: 'Da quale processo conviene partire?',
+        a: 'Da quello che oggi fa perdere più tempo e ha un risultato misurabile: di solito l’approvazione delle fatture passive, le richieste interne come acquisti e rimborsi, o l’archivio dei documenti di clienti e fornitori.',
+      },
+      {
+        q: 'DocRecord sostituisce la conservazione a norma?',
+        a: 'No. DocRecord serve a lavorare sui documenti: archiviarli, cercarli, approvarli. La conservazione digitale a norma, obbligatoria per documenti come le fatture elettroniche, è un processo regolato dalla legge, di solito affidato a un conservatore qualificato, e convive con l’archivio.',
+      },
+    ],
   },
   {
     slug: 'pim-dam',
